@@ -2,15 +2,6 @@ const mobile=matchMedia('(max-width:760px) and (orientation:portrait)')
 const listen=(m,f)=>m.addEventListener?m.addEventListener('change',f):m.addListener(f)
 const rail=document.querySelector('nav')
 const cards=[...rail.querySelectorAll('a')]
-const twoClips=matchMedia('(max-width:760px) and (orientation:portrait) and (min-aspect-ratio:1/3) and (max-aspect-ratio:13/25)')
-function fitPreview(){
- const first=cards[0].querySelector('video')
- const file=twoClips.matches?'mobile-clips':'home-clips'
- first.poster='media/'+file+'.jpg'
- first.src='media/'+file+'.mp4'
-}
-fitPreview()
-listen(twoClips,()=>{fitPreview();update()})
 const campaign=new URLSearchParams(location.search).get('utm_campaign')?.slice(0,80)
 if(campaign)for(const link of cards){
  const url=new URL(link.href)
@@ -27,7 +18,7 @@ cards.forEach((card,i)=>{
 function go(i){
  if(!mobile.matches)return
  const top=cards[i].offsetTop-cards[0].offsetTop
- rail.scrollTo({top,behavior:athPreviews.enabled()?'smooth':'instant'})
+ rail.scrollTo({top,behavior:'smooth'})
 }
 function update(){
  cards.forEach((card,i)=>{

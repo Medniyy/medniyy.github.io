@@ -67,7 +67,7 @@ function activationWork(card){
  <div class="feature-actions"><a href="https://x.com/${film[3]}" target="_blank" rel="noopener">Watch on X</a><button data-id="${film[0]}">Play here</button></div></div>`).join('')}</div>
  <svg class="arrow" viewBox="0 0 122 68" fill="none" aria-hidden="true"><path d="M5 53Q46 0 112 32 M88 8Q97 19 115 33L84 47" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
  <div><div class="label">${ongoing?'More work':'Event posts'}</div>
- <div class="postgrid">${samplePosts.map(([name,label,path],i)=>`<a href="https://x.com/${path}" target="_blank" rel="noopener" aria-label="${label} by @${path.split('/')[0]} on X" style="--i:${i}"><video loop muted playsinline preload="none" src="media/${name}.mp4" poster="media/${name}.jpg"></video><span>${label}</span></a>`).join('')}</div></div>
+ <div class="postgrid">${samplePosts.map(([name,label,path],i)=>`<a href="https://x.com/${path}" target="_blank" rel="noopener" aria-label="${label} by @${path.split('/')[0]} on X" style="--i:${i}"><video loop muted playsinline preload="none" src="media/${name}.mp4" poster="media/still-${name}.webp"></video><span>${label}</span></a>`).join('')}</div></div>
  </div>
  </section>`
 }

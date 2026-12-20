@@ -1,4 +1,4 @@
-@font-face{font-family:Manrope;src:url(media/Manrope.ttf)}*{box-sizing:border-box}
+@font-face{font-family:Manrope;src:url(media/manrope-web.woff);font-display:swap}*{box-sizing:border-box}
 :root{--ink:#101012;--blue:#304fff;--line:#e3e4e8;scroll-behavior:smooth}
 body{margin:0 auto;width:min(90%,1240px);font:600 16px/1.5 Manrope,sans-serif;color:var(--ink);letter-spacing:-.025em}
 button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
@@ -190,7 +190,7 @@ nav .section:first-of-type,nav a:nth-child(4){border-left:1px solid var(--line);
  .interviews .tabs button{font-size:clamp(10px,3vw,12px)}
  .more.split>div+div p{margin:14px 0 20px}
 }
-@media(prefers-reduced-motion:reduce){html:not(.motion-enabled) *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html:not(.motion-enabled) *:not(.demo .row>div):not(.demo .arrow path){scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 header{border:0;justify-content:flex-start;flex-wrap:nowrap;gap:26px}
 header .btn{margin-left:auto}
 .services{position:relative;z-index:5}

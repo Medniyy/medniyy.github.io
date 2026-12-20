@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ATH Studio</title>
+<script>if(location.pathname==='/index.html')history.replaceState(history.state,'','/'+location.search+location.hash)</script>
+<link rel="preload" as="image" href="media/open-shot.webp" fetchpriority="high">
+<link rel="preload" as="image" href="media/split-poster.webp">
 <meta name="description" content="ATH Studio produces short videos, interviews and product campaigns, and represents brands at events worldwide. From the first idea to publishing.">
  <link rel="canonical" href="https://ath.camera/">
  <meta name="robots" content="index,follow,max-image-preview:large">
@@ -24,36 +27,39 @@
 <meta name="twitter:description" content="ATH Studio produces short videos, interviews and product campaigns, and represents brands at events worldwide. From the first idea to publishing.">
 <meta name="twitter:image:alt" content="Video Production &amp; Brand Ambassadors | ATH Studio">
  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ath.camera/#studio","name":"ATH Studio","url":"https://ath.camera/","logo":"https://ath.camera/media/ath.png","sameAs":["https://x.com/athcamera"]},{"@type":"WebSite","@id":"https://ath.camera/#website","name":"ATH Studio","url":"https://ath.camera/","publisher":{"@id":"https://ath.camera/#studio"}},{"@type":"WebPage","name":"Video Production & Brand Ambassadors | ATH Studio","url":"https://ath.camera/","description":"ATH Studio produces short videos, interviews and product campaigns, and represents brands at events worldwide. From the first idea to publishing.","isPartOf":{"@id":"https://ath.camera/#website"}}]}</script>
-<link rel="stylesheet" href="motion.css?v=motion2">
+<link rel="stylesheet" href="motion.css?v=split3">
 <link rel="icon" type="image/png" sizes="96x96" href="media/ath-icon.png">
-<link rel="stylesheet" href="studio.css?v=motion2">
+<link rel="stylesheet" href="studio.css?v=split3">
 <meta name="google-site-verification" content="vC552hNdFY_Tz6fxU_hffGBICVqzzgnL51Wm6FLjQC0" />
 <script defer src="events.js"></script>
 </head>
 <body data-inbox="https://ath-inbox-production.up.railway.app/api/request">
 <main>
 <div class="intro">
-<h1><img src="media/ath.png" alt="">ATH <span>Studio</span></h1>
+<h1><img src="media/ath-icon.png" alt="">ATH <span>Studio</span></h1>
 <p>We take the work out of creating content.</p>
 </div>
 <nav aria-label="Choose a service">
 <a href="clips.html">
-<div class="film"><video muted loop playsinline preload="none" poster="media/home-clips.jpg" src="media/home-clips.mp4" aria-hidden="true"></video></div>
+<div class="film reveal" aria-hidden="true">
+<div class="triptych"><video autoplay muted loop playsinline webkit-playsinline preload="auto" poster="media/split-poster.webp" src="media/loop-split.mp4"></video></div>
+<img class="original-shot" fetchpriority="high" src="media/open-shot.webp" alt="">
+</div>
 <div class="description"><h2>Short videos</h2><p>Turn one call into a month of content.</p></div>
 </a>
 <a href="launch.html">
-<div class="film"><video muted loop playsinline preload="none" poster="media/home-campaigns.jpg" src="media/home-campaigns.mp4" aria-hidden="true"></video></div>
+<div class="film"><video muted loop playsinline preload="none" poster="media/still-home-campaigns.webp" src="media/loop-home-campaigns.mp4" aria-hidden="true"></video></div>
 <div class="description"><h2>Campaigns</h2><p>Show customers what your product can do.</p></div>
 </a>
 <a href="interviews.html">
-<div class="film"><video muted loop playsinline preload="none" poster="media/home-interviews.jpg" src="media/home-interviews.mp4" aria-hidden="true"></video></div>
+<div class="film"><video muted loop playsinline preload="none" poster="media/still-home-interviews.webp" src="media/loop-home-interviews.mp4" aria-hidden="true"></video></div>
 <div class="description"><h2>Interviews</h2><p>Get a full episode and highlights to share.</p></div>
 </a>
 <a href="activations.html">
-<div class="film"><video muted loop playsinline preload="none" poster="media/home-ambassadors.jpg" src="media/home-ambassadors.mp4" aria-hidden="true"></video></div>
+<div class="film"><video muted loop playsinline preload="none" poster="media/still-home-ambassadors.webp" src="media/loop-home-ambassadors.mp4" aria-hidden="true"></video></div>
 <div class="description"><h2>Ambassadors</h2><p>Represent your brand worldwide, online and at events.</p></div>
 </a>
 </nav>
 </main>
-<script src="previews.js?v=motion2"></script><script src="studio.js?v=motion2"></script>
+<script src="previews.js?v=split3"></script><script src="studio.js?v=split3"></script>
 </body></html>

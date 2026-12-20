@@ -64,7 +64,7 @@ if(activation && ongoing){
 }
 if(activation && location.protocol==='file:')document.title=ongoing?'Ambassadors':'Activations'
 page.faq.push(['How much does it cost and when can we start?', 'We quote each project individually. Tell us what you have in mind or book a call. We’ll agree on the scope, price and earliest start date together.'])
-const sources = [['source2','Original interview','00:38'],['clip2','Demo day','00:30'],['clip1','Finding a contact','00:28'],['clip3','From idea to first user','00:32']]
+const sources = [['source2','Original interview','00:38'],['clip1','Finding a contact','00:28'],['clip2','Demo day','00:30'],['clip3','From idea to first user','00:32']]
 const films = interviews ? [
  ['founders','Founders','00:23'],['profile','Company story','00:34'],['street','Street edit','00:25'],['customer','Customer story','00:24'],['field','Interview','00:22'],['clip2','Podcast clips','00:30']
 ] : [
@@ -73,8 +73,8 @@ const films = interviews ? [
 const portrait = id=>id.startsWith('clip') || id==='field'
 function card([id,title,time,post]){
  const preview=post || (interviews && id!=='clip2')?'preview-'+id:id
- if(post)return `<a class="video" href="https://x.com/${post}" target="_blank" rel="noopener" aria-label="Watch ${title} on X"><video loop muted playsinline preload="none" poster="media/${id}.jpg" src="media/${preview}.mp4"></video><i aria-hidden="true"></i><small>${time}</small></a>`
- const poster='media/'+id+'.jpg'
+ if(post)return `<a class="video" href="https://x.com/${post}" target="_blank" rel="noopener" aria-label="Watch ${title} on X"><video loop muted playsinline preload="none" poster="media/still-${id}.webp" src="media/${preview}.mp4"></video><i aria-hidden="true"></i><small>${time}</small></a>`
+ const poster='media/still-'+id+'.webp'
  return `<button class="video ${portrait(id)?'portrait':''}" data-id="${id}" aria-label="Play ${title}"><video loop muted playsinline preload="none" poster="${poster}" src="media/${preview}.mp4"></video><i aria-hidden="true"></i><small>${time}</small></button>`
 }
 const clips = `<section class="demo" id="work">
@@ -150,7 +150,7 @@ ${activation?'':more}
 <section id="faq" class="split"><h2>FAQ</h2><div>${page.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
 <section class="end"><h2>Prefer a call?</h2>${$('header .btn').outerHTML}</section>`
 const campaign=new URLSearchParams(location.search).get('utm_campaign')?.slice(0,80)||''
-if(campaign) for(const link of all('a[href*=".html"]')){
+if(campaign) for(const link of all('a[href*=".html"],a[href="/"]')){
  const url=new URL(link.href)
  url.searchParams.set('utm_campaign',campaign)
  link.href=url.href
@@ -159,16 +159,14 @@ const player=$('#player'), video=$('#player video'), contact=$('#contact')
 let visible=false
 function previews(){
  for(const v of all('main video')){
-  const card=v.closest('.video')
-  const inspecting=!activation && card && matchMedia('(hover:hover) and (pointer:fine)').matches && card.matches(':hover')
-  athPreviews.set(v,visible&&!inspecting&&!player.open&&!contact.open&&!v.closest('[hidden]'))
+  athPreviews.set(v,visible&&!player.open&&!contact.open&&!v.closest('[hidden]'))
  }
 }
 function refreshWork(){
  if(visible && activation)$('#work').classList.add('run')
- if(visible && athPreviews.enabled() && $('.demo') && !$('.demo').classList.contains('run')){
+ if(visible && $('.demo') && !$('.demo').classList.contains('run')){
    $('.demo').classList.add('run')
-   if(!athPreviews.small)all('.after video').forEach((v,i)=>{v.currentTime=[1.4,6,11][i]})
+   if(!athPreviews.small)all('.after video').forEach((v,i)=>{v.currentTime=[6,1.4,11][i]})
  }
  previews()
 }
@@ -214,11 +212,6 @@ if(!reduced){
  all('.results strong,.steps strong').forEach(el=>counter.observe(el))
 }
 athPreviews.init(refreshWork)
-for(const button of all('.video')){
- for(const event of ['pointerenter','pointerleave','focus','blur']){
-  button.addEventListener(event,()=>requestAnimationFrame(previews))
- }
-}
 const highlights={shield:[8,23],bangkok:[7,22],monke:[10,24],single:[14,28],song:[10,24],anthem:[11,26]}
 if(launch)for(const el of all('article video')){
  const [start,end]=athPreviews.small?[0,4.85]:highlights[el.closest('[data-id]').dataset.id]

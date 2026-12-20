@@ -1,11 +1,8 @@
 // Shared by the home carousel and service galleries. Full-screen players are independent.
 window.athPreviews=(()=>{
- const preference=matchMedia('(prefers-reduced-motion: reduce)')
+
  const small=matchMedia('(max-width:760px), (pointer:coarse)').matches
  const states=new WeakMap()
- let optIn=false
- try{optIn=sessionStorage.getItem('ath:motion')==='on'}catch{}
- const enabled=()=>!preference.matches||optIn
  function clear(state){
   clearTimeout(state.timer)
   state.timer=0
@@ -13,7 +10,7 @@ window.athPreviews=(()=>{
   state.img=null
  }
  function fallback(v,state){
-  if(!state.active||state.img||document.hidden||!enabled())return
+  if(!state.active||state.img||document.hidden)return
   const img=document.createElement('img')
   img.className='loop-preview'
   img.alt=''
@@ -24,14 +21,14 @@ window.athPreviews=(()=>{
   img.src=v.getAttribute('src').replace(/^media\/(?!loop-)/,'media/loop-').replace('.mp4','.webp')
  }
  function attempt(v,state){
-  if(!state.active||!enabled()||document.hidden)return
+  if(!state.active||document.hidden)return
   v.preload='auto'
   v.defaultMuted=true
   v.muted=true
   v.playsInline=true
   v.setAttribute('webkit-playsinline','')
   v.autoplay=true
-  if(!state.timer&&!state.img)state.timer=setTimeout(()=>fallback(v,state),2200)
+  if(!state.timer&&!state.img)state.timer=setTimeout(()=>fallback(v,state),900)
   try{v.play()?.catch(()=>fallback(v,state))}catch{fallback(v,state)}
  }
  function set(v,on){
@@ -46,10 +43,10 @@ window.athPreviews=(()=>{
    v.addEventListener('pause',()=>{if(state.active&&!document.hidden)fallback(v,state)})
    v.addEventListener('error',()=>fallback(v,state))
    v.addEventListener('waiting',()=>{
-    if(state.active&&!state.timer&&!state.img)state.timer=setTimeout(()=>fallback(v,state),1800)
+    if(state.active&&!state.timer&&!state.img)state.timer=setTimeout(()=>fallback(v,state),900)
    })
   }
-  if(!on||!enabled()||document.hidden){
+  if(!on||document.hidden){
    state.active=false
    clear(state)
    v.autoplay=false
@@ -66,23 +63,8 @@ window.athPreviews=(()=>{
   attempt(v,state)
  }
  function init(refresh){
-  const control=document.createElement('button')
-  control.type='button'
-  control.className='motion-choice'
-  function apply(){
-   document.documentElement.classList.toggle('motion-enabled',enabled())
-   control.hidden=!preference.matches
-   control.textContent=optIn?'Pause previews':'Play previews'
-   refresh()
-  }
-  control.onclick=()=>{
-   optIn=!optIn
-   try{sessionStorage.setItem('ath:motion',optIn?'on':'off')}catch{}
-   apply()
-  }
-  document.body.append(control)
   function retry(){
-   if(!enabled()||document.hidden)return
+   if(document.hidden)return
    for(const v of document.querySelectorAll('main video')){
     const state=states.get(v)
     if(state?.active&&(v.paused||state.img))attempt(v,state)
@@ -91,10 +73,8 @@ window.athPreviews=(()=>{
   for(const type of ['touchend','pointerup','keydown'])document.addEventListener(type,retry,{passive:true})
   window.addEventListener('pageshow',()=>{refresh();retry()})
   document.addEventListener('visibilitychange',refresh)
-  if(preference.addEventListener)preference.addEventListener('change',()=>{optIn=false;apply()})
-  else preference.addListener(apply)
-  apply()
+  refresh()
  }
- return {set,init,enabled,small}
+ return {set,init,small}
 })()
 
