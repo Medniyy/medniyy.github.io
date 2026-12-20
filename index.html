@@ -1,6 +1,19 @@
 <!doctype html>
 <html data-theme="dark" lang="en">
-<head>
+<head><script>
+if(location.pathname.endsWith('.html')){
+ const u=new URL(location.href)
+ const partnership=u.pathname==='/activations.html' && u.searchParams.get('mode')!=='activation'
+ if(partnership){
+  u.pathname='/ambassadors'
+  location.replace(u.href)
+ }else{
+  if(u.pathname==='/activations.html')u.searchParams.delete('mode')
+  u.pathname=u.pathname==='/index.html'?'/':u.pathname==='/activation.html'?'/activations':u.pathname.slice(0,-5)
+  history.replaceState(history.state,'',u.href)
+ }
+}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#141518"><script>try{if(localStorage.getItem("ath:theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
@@ -28,10 +41,10 @@
 <meta name="twitter:description" content="ATH Studio produces short videos, interviews and product launch videos, and represents brands at events worldwide. From the first idea to publishing.">
 <meta name="twitter:image:alt" content="Video Production &amp; Brand Ambassadors | ATH Studio">
  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ath.camera/#studio","name":"ATH Studio","url":"https://ath.camera/","logo":"https://ath.camera/media/ath.png","sameAs":["https://x.com/athcamera"]},{"@type":"WebSite","@id":"https://ath.camera/#website","name":"ATH Studio","url":"https://ath.camera/","publisher":{"@id":"https://ath.camera/#studio"}},{"@type":"WebPage","name":"Video Production & Brand Ambassadors | ATH Studio","url":"https://ath.camera/","description":"ATH Studio produces short videos, interviews and product launch videos, and represents brands at events worldwide. From the first idea to publishing.","isPartOf":{"@id":"https://ath.camera/#website"}}]}</script>
-<link rel="stylesheet" href="motion.css?v=tags14">
+<link rel="stylesheet" href="motion.css?v=paths15">
 <link rel="icon" type="image/png" sizes="96x96" href="media/ath-icon.png">
-<link rel="stylesheet" href="studio.css?v=tags14">
-<link rel="stylesheet" href="theme.css?v=tags14"><script defer src="theme.js?v=tags14"></script><script defer src="message.js?v=tags14"></script><meta name="google-site-verification" content="vC552hNdFY_Tz6fxU_hffGBICVqzzgnL51Wm6FLjQC0" />
+<link rel="stylesheet" href="studio.css?v=paths15">
+<link rel="stylesheet" href="theme.css?v=paths15"><script defer src="theme.js?v=paths15"></script><script defer src="message.js?v=paths15"></script><meta name="google-site-verification" content="vC552hNdFY_Tz6fxU_hffGBICVqzzgnL51Wm6FLjQC0" />
 <script defer src="events.js"></script>
 </head>
 <body data-inbox="https://ath-inbox-production.up.railway.app/api/request" class="home">
@@ -41,7 +54,7 @@
 <p>We take the work out of creating content.</p>
 </div>
 <nav aria-label="Choose a service">
-<a href="clips.html">
+<a href="/clips">
 <div class="film reveal" aria-hidden="true">
 <img class="original-shot" fetchpriority="high" src="media/open-shot.webp" alt="">
 <div class="triptych">
@@ -52,19 +65,19 @@
 </div>
 <div class="description"><h2>Short videos</h2><p>Turn one call into a month of content.</p></div>
 </a>
-<a href="launch.html">
+<a href="/launch">
 <div class="film"><video muted loop playsinline preload="none" poster="media/still-home-campaigns.webp" src="media/loop-home-campaigns.mp4" aria-hidden="true"></video><span class="tag hot">Hot</span></div>
 <div class="description"><h2>Launch videos</h2><p>Show what’s new and why it matters.</p></div>
 </a>
-<a href="interviews.html">
+<a href="/interviews">
 <div class="film"><video muted loop playsinline preload="none" poster="media/still-home-interviews.webp" src="media/loop-home-interviews.mp4" aria-hidden="true"></video></div>
 <div class="description"><h2>Interviews</h2><p>Get a full episode and highlights to share.</p></div>
 </a>
-<a href="activations.html">
+<a href="/ambassadors">
 <div class="film"><video muted loop playsinline preload="none" poster="media/still-home-ambassadors.webp" src="media/loop-home-ambassadors.mp4" aria-hidden="true"></video><span class="tag new">New</span></div>
 <div class="description"><h2>Ambassadors</h2><p>Represent your brand worldwide, online and at events.</p></div>
 </a>
 </nav>
 </main>
-<script src="previews.js?v=tags14"></script><script src="studio.js?v=tags14"></script>
+<script src="previews.js?v=paths15"></script><script src="studio.js?v=paths15"></script>
 </body></html>

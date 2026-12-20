@@ -1,15 +1,28 @@
 <!doctype html>
-<html data-theme="dark" lang="en"><head>
+<html data-theme="dark" lang="en"><head><script>
+if(location.pathname.endsWith('.html')){
+ const u=new URL(location.href)
+ const partnership=u.pathname==='/activations.html' && u.searchParams.get('mode')!=='activation'
+ if(partnership){
+  u.pathname='/ambassadors'
+  location.replace(u.href)
+ }else{
+  if(u.pathname==='/activations.html')u.searchParams.delete('mode')
+  u.pathname=u.pathname==='/index.html'?'/':u.pathname==='/activation.html'?'/activations':u.pathname.slice(0,-5)
+  history.replaceState(history.state,'',u.href)
+ }
+}
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#141518"><script>try{if(localStorage.getItem("ath:theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
-<title>Interviews</title><link rel="stylesheet" href="motion.css?v=tags14">
+<title>Interviews</title><link rel="stylesheet" href="motion.css?v=paths15">
 <meta name="description" content="Watch a company story edit and see how ATH Studio uses interview footage to explain what a business does.">
- <link rel="canonical" href="https://ath.camera/interviews.html">
+ <link rel="canonical" href="https://ath.camera/interviews">
  <meta name="robots" content="index,follow,max-image-preview:large">
  <meta property="og:type" content="website">
 <meta property="og:site_name" content="ATH Studio">
 <meta property="og:locale" content="en_US">
-<meta property="og:url" content="https://ath.camera/work-profile.html">
+<meta property="og:url" content="https://ath.camera/work-profile">
 <meta property="og:image" content="https://ath.camera/media/share-profile.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,20 +35,20 @@
 <meta name="twitter:title" content="Company story — Remote Interviews &amp; Podcast Video Editing | ATH Studio">
 <meta name="twitter:description" content="Watch a company story edit and see how ATH Studio uses interview footage to explain what a business does.">
 <meta name="twitter:image:alt" content="Company story — Remote Interviews &amp; Podcast Video Editing | ATH Studio">
- <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ath.camera/#studio","name":"ATH Studio","url":"https://ath.camera/","logo":"https://ath.camera/media/ath.png","sameAs":["https://x.com/athcamera"]},{"@type":"WebSite","@id":"https://ath.camera/#website","name":"ATH Studio","url":"https://ath.camera/","publisher":{"@id":"https://ath.camera/#studio"}},{"@type":"WebPage","name":"Company story — Remote Interviews & Podcast Video Editing | ATH Studio","url":"https://ath.camera/interviews.html","description":"Watch a company story edit and see how ATH Studio uses interview footage to explain what a business does.","isPartOf":{"@id":"https://ath.camera/#website"}},{"@type":"Service","name":"Remote Interviews & Podcast Video Editing","serviceType":"Remote Interviews & Podcast Video Editing","provider":{"@id":"https://ath.camera/#studio"},"url":"https://ath.camera/interviews.html","description":"Get remote interview recording and podcast video editing for founders, hosts and event teams. Send a recording or join a call for a full episode and clips.","audience":[{"@type":"Audience","audienceType":"Podcasters"},{"@type":"Audience","audienceType":"Founders and experts"},{"@type":"Audience","audienceType":"Event organizers"},{"@type":"Audience","audienceType":"Brand and marketing teams"}]}]}</script>
-<link rel="icon" type="image/png" sizes="96x96" href="media/ath-icon.png"><link rel="stylesheet" href="style.css?v=tags14">
-<script defer src="previews.js?v=tags14"></script><script defer src="app.js?v=tags14"></script><link rel="stylesheet" href="theme.css?v=tags14"><script defer src="theme.js?v=tags14"></script><script defer src="message.js?v=tags14"></script><meta name="google-site-verification" content="vC552hNdFY_Tz6fxU_hffGBICVqzzgnL51Wm6FLjQC0" />
+ <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ath.camera/#studio","name":"ATH Studio","url":"https://ath.camera/","logo":"https://ath.camera/media/ath.png","sameAs":["https://x.com/athcamera"]},{"@type":"WebSite","@id":"https://ath.camera/#website","name":"ATH Studio","url":"https://ath.camera/","publisher":{"@id":"https://ath.camera/#studio"}},{"@type":"WebPage","name":"Company story — Remote Interviews & Podcast Video Editing | ATH Studio","url":"https://ath.camera/interviews","description":"Watch a company story edit and see how ATH Studio uses interview footage to explain what a business does.","isPartOf":{"@id":"https://ath.camera/#website"}},{"@type":"Service","name":"Remote Interviews & Podcast Video Editing","serviceType":"Remote Interviews & Podcast Video Editing","provider":{"@id":"https://ath.camera/#studio"},"url":"https://ath.camera/interviews","description":"Get remote interview recording and podcast video editing for founders, hosts and event teams. Send a recording or join a call for a full episode and clips.","audience":[{"@type":"Audience","audienceType":"Podcasters"},{"@type":"Audience","audienceType":"Founders and experts"},{"@type":"Audience","audienceType":"Event organizers"},{"@type":"Audience","audienceType":"Brand and marketing teams"}]}]}</script>
+<link rel="icon" type="image/png" sizes="96x96" href="media/ath-icon.png"><link rel="stylesheet" href="style.css?v=paths15">
+<script defer src="previews.js?v=paths15"></script><script defer src="app.js?v=paths15"></script><link rel="stylesheet" href="theme.css?v=paths15"><script defer src="theme.js?v=paths15"></script><script defer src="message.js?v=paths15"></script><meta name="google-site-verification" content="vC552hNdFY_Tz6fxU_hffGBICVqzzgnL51Wm6FLjQC0" />
 <script defer src="events.js"></script>
 </head>
 <body data-inbox="https://ath-inbox-production.up.railway.app/api/request" data-film="profile" class="launch interviews"><header><a href="/" class="logo" aria-label="ATH Studio home"><img src="media/ath-icon.png" alt="">ATH Studio</a>
-<details class="services"><summary aria-label="Services"><span>Services</span></summary><nav aria-label="Services"><a href="/">Studio home</a><a href="clips.html">Short videos</a><a href="launch.html">Launch videos</a><a href="interviews.html" aria-current="page">Interviews</a><a href="activations.html">Brand ambassadors</a></nav></details><a class="next" href="activations.html" aria-label="Next service, Brand ambassadors"><span>Brand ambassadors</span> →</a>
+<details class="services"><summary aria-label="Services"><span>Services</span></summary><nav aria-label="Services"><a href="/">Studio home</a><a href="/clips">Short videos</a><a href="/launch">Launch videos</a><a href="/interviews" aria-current="page">Interviews</a><a href="/ambassadors">Brand ambassadors</a></nav></details><a class="next" href="/ambassadors" aria-label="Next service, Brand ambassadors"><span>Brand ambassadors</span> →</a>
 <a class="btn dark" href="https://calendly.com/athcamera" rel="noopener" target="_blank">Book a call</a></header>
 <main><section class="hero"><h1>You talk. <em>We edit.</em></h1><p>Send a recording or join us for a remote interview. We’ll deliver a polished episode and short clips for social.</p><button class="btn primary request">Plan my edit</button></section>
 <section class="films" id="work">
 <div class="tabs"><button data-tab="0" aria-pressed="false">Founders</button><button data-tab="1" aria-pressed="true">Company story</button><button data-tab="2" aria-pressed="false">Street edit</button><button data-tab="3" aria-pressed="false">Customer story</button><button data-tab="4" aria-pressed="false">Interview</button><button data-tab="5" aria-pressed="false">Podcast clips</button></div>
 
 <article hidden=""><button class="video " data-id="founders" aria-label="Play Founders"><video loop="" muted="" playsinline="" preload="none" poster="media/still-founders.webp" src="media/preview-founders.mp4"></video><i aria-hidden="true"></i><small>00:23</small></button></article><article><button class="video " data-id="profile" aria-label="Play Company story"><video loop="" muted="" playsinline="" preload="none" poster="media/still-profile.webp" src="media/preview-profile.mp4" webkit-playsinline=""></video><i aria-hidden="true"></i><small>00:34</small></button></article><article hidden=""><button class="video " data-id="street" aria-label="Play Street edit"><video loop="" muted="" playsinline="" preload="none" poster="media/still-street.webp" src="media/preview-street.mp4"></video><i aria-hidden="true"></i><small>00:25</small></button></article><article hidden=""><button class="video " data-id="customer" aria-label="Play Customer story"><video loop="" muted="" playsinline="" preload="none" poster="media/still-customer.webp" src="media/preview-customer.mp4"></video><i aria-hidden="true"></i><small>00:24</small></button></article><article hidden=""><button class="video portrait" data-id="field" aria-label="Play Interview"><video loop="" muted="" playsinline="" preload="none" poster="media/still-field.webp" src="media/preview-field.mp4"></video><i aria-hidden="true"></i><small>00:22</small></button></article><article hidden=""><button class="video portrait" data-id="clip2" aria-label="Play Podcast clips"><video loop="" muted="" playsinline="" preload="none" poster="media/still-clip2.webp" src="media/clip2.mp4"></video><i aria-hidden="true"></i><small>00:30</small></button></article>
-<a class="cross" href="clips.html">See one interview become 10 clips</a></section>
+<a class="cross" href="/clips">See one interview become 10 clips</a></section>
 <section class="portfolio"><h2>Across all ATH Studio projects</h2>
 <div class="results"><div><strong>200+</strong>Posts</div><div><strong>10M+</strong>Views</div><div><strong>10K+</strong>Engagements</div></div></section>
 <section class="fit" aria-labelledby="fit-title">

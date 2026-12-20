@@ -1,7 +1,11 @@
 // Only send predefined interaction labels. No field values, URLs or visitor identifiers.
 ;(()=>{
  const endpoint=document.body.dataset.inbox
- const page=location.pathname.split('/').pop().replace('.html','')||'index'
+ const category=path=>{
+  const name=path.split('/').pop().replace('.html','')||'index'
+  return ({ambassadors:'activations',activations:'activation'})[name]||name
+ }
+ const page=category(location.pathname)
  const track=(event,item='')=>{
   if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return
   if(window.umami?.track){
@@ -25,7 +29,7 @@
   else if(t.dataset.id)track('video-play',t.dataset.id)
   else if(t.matches('[data-feature],[data-tab],[data-track]'))track('video-select',t.dataset.feature||t.dataset.tab||t.dataset.track)
   else if(t.matches('#faq summary')&&!t.parentElement.open)track('faq-open',String([...document.querySelectorAll('#faq summary')].indexOf(t)))
-  else if(t.matches('a[href*=".html"]'))track('navigate',t.pathname.split('/').pop().replace('.html',''))
+  else if(t.matches('a[href^="/"],a[href*=".html"]'))track('navigate',category(t.pathname))
  })
 })()
 

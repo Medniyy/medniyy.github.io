@@ -67,8 +67,8 @@ nav a:hover,nav a:focus-visible{color:var(--blue)}
  h2{order:-1;font-size:clamp(28px,min(9.6vw,5dvh),44px);letter-spacing:-.06em;color:var(--ink);transition:opacity .25s,transform .3s}
  .film{margin:0;width:100%;min-height:0;flex:0 0 auto;height:min(38dvh,76vw,395px);border-radius:22px;transition:opacity .3s,transform .3s}
  .film video{height:100%;width:100%;aspect-ratio:auto}
- nav a[href^="launch.html"] .film{height:auto;aspect-ratio:810/480;width:min(100%,60dvh)}
- nav a[href^="launch.html"] video{object-fit:contain}
+ nav a:is([href^="launch.html"],[href^="/launch"]) .film{height:auto;aspect-ratio:810/480;width:min(100%,60dvh)}
+ nav a:is([href^="launch.html"],[href^="/launch"]) video{object-fit:contain}
  nav p{font-size:clamp(14px,2.1dvh,18px);max-width:26ch;margin:0;text-wrap:balance}
  nav a{--focus:0}
  nav a:first-child{--focus:1}

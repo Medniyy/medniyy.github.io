@@ -1,12 +1,5 @@
-const legacyActivation=location.pathname.endsWith('/activations.html') && new URLSearchParams(location.search).get('mode')==='activation'
-if(document.body.dataset.inbox && legacyActivation){
- const destination=new URL('activation.html',location.href)
- destination.search=location.search
- destination.searchParams.delete('mode')
- destination.hash=location.hash
- location.replace(destination)
-}
-const ongoing=!location.pathname.endsWith('/activation.html') && !legacyActivation
+const ongoing=document.body.classList.contains('ongoing') ||
+ (location.protocol==='file:' && !location.search.includes('mode=activation'))
 const program=ongoing?{
  title:'Your brand. <em>Worldwide.</em>',
  intro:'We represent your brand at events worldwide, create videos and keep the conversation going online.',

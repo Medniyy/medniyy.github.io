@@ -1,4 +1,17 @@
-<!doctype html><html data-theme="dark" lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html data-theme="dark" lang="ru"><head><script>
+if(location.pathname.endsWith('.html')){
+ const u=new URL(location.href)
+ const partnership=u.pathname==='/activations.html' && u.searchParams.get('mode')!=='activation'
+ if(partnership){
+  u.pathname='/ambassadors'
+  location.replace(u.href)
+ }else{
+  if(u.pathname==='/activations.html')u.searchParams.delete('mode')
+  u.pathname=u.pathname==='/index.html'?'/':u.pathname==='/activation.html'?'/activations':u.pathname.slice(0,-5)
+  history.replaceState(history.state,'',u.href)
+ }
+}
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#141518"><script>try{if(localStorage.getItem("ath:theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
 <title>Ссылки и обложки</title>
 <link rel="icon" type="image/png" sizes="96x96" href="media/ath-icon.png">

@@ -1,15 +1,28 @@
 <!doctype html>
-<html data-theme="dark" lang="en"><head>
+<html data-theme="dark" lang="en"><head><script>
+if(location.pathname.endsWith('.html')){
+ const u=new URL(location.href)
+ const partnership=u.pathname==='/activations.html' && u.searchParams.get('mode')!=='activation'
+ if(partnership){
+  u.pathname='/ambassadors'
+  location.replace(u.href)
+ }else{
+  if(u.pathname==='/activations.html')u.searchParams.delete('mode')
+  u.pathname=u.pathname==='/index.html'?'/':u.pathname==='/activation.html'?'/activations':u.pathname.slice(0,-5)
+  history.replaceState(history.state,'',u.href)
+ }
+}
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#141518"><script>try{if(localStorage.getItem("ath:theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
-<title>Ambassadors</title><link rel="stylesheet" href="motion.css?v=tags14">
+<title>Ambassadors</title><link rel="stylesheet" href="motion.css?v=paths15">
 <meta name="description" content="Watch street interviews from Seoul. See how our brand ambassadors turn conversations with people into social videos.">
- <link rel="canonical" href="https://ath.camera/activations.html">
+ <link rel="canonical" href="https://ath.camera/ambassadors">
  <meta name="robots" content="index,follow,max-image-preview:large">
  <meta property="og:type" content="website">
 <meta property="og:site_name" content="ATH Studio">
 <meta property="og:locale" content="en_US">
-<meta property="og:url" content="https://ath.camera/work-seoul-interview.html">
+<meta property="og:url" content="https://ath.camera/work-seoul-interview">
 <meta property="og:image" content="https://ath.camera/media/share-seoul-interview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,17 +35,17 @@
 <meta name="twitter:title" content="Street interviews — Global Brand Ambassadors &amp; Event Coverage | ATH Studio">
 <meta name="twitter:description" content="Watch street interviews from Seoul. See how our brand ambassadors turn conversations with people into social videos.">
 <meta name="twitter:image:alt" content="Street interviews — Global Brand Ambassadors &amp; Event Coverage | ATH Studio">
- <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ath.camera/#studio","name":"ATH Studio","url":"https://ath.camera/","logo":"https://ath.camera/media/ath.png","sameAs":["https://x.com/athcamera"]},{"@type":"WebSite","@id":"https://ath.camera/#website","name":"ATH Studio","url":"https://ath.camera/","publisher":{"@id":"https://ath.camera/#studio"}},{"@type":"WebPage","name":"Street interviews — Global Brand Ambassadors & Event Coverage | ATH Studio","url":"https://ath.camera/activations.html","description":"Watch street interviews from Seoul. See how our brand ambassadors turn conversations with people into social videos.","isPartOf":{"@id":"https://ath.camera/#website"}},{"@type":"Service","name":"Global Brand Ambassadors & Event Coverage","serviceType":"Global Brand Ambassadors & Event Coverage","provider":{"@id":"https://ath.camera/#studio"},"url":"https://ath.camera/activations.html","description":"Hire brand ambassadors for live demos, event videos and community outreach. See how ATH Studio represents apps and consumer brands worldwide.","audience":[{"@type":"Audience","audienceType":"Apps and fintech teams"},{"@type":"Audience","audienceType":"Consumer brands"},{"@type":"Audience","audienceType":"Community teams"}]}]}</script>
-<link rel="icon" type="image/png" sizes="96x96" href="media/ath-icon.png"><link rel="stylesheet" href="style.css?v=tags14">
-<script defer src="activations.js?v=tags14"></script><script defer src="previews.js?v=tags14"></script><script defer src="app.js?v=tags14"></script><link rel="stylesheet" href="theme.css?v=tags14"><script defer src="theme.js?v=tags14"></script><script defer src="message.js?v=tags14"></script><meta name="google-site-verification" content="vC552hNdFY_Tz6fxU_hffGBICVqzzgnL51Wm6FLjQC0" />
+ <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ath.camera/#studio","name":"ATH Studio","url":"https://ath.camera/","logo":"https://ath.camera/media/ath.png","sameAs":["https://x.com/athcamera"]},{"@type":"WebSite","@id":"https://ath.camera/#website","name":"ATH Studio","url":"https://ath.camera/","publisher":{"@id":"https://ath.camera/#studio"}},{"@type":"WebPage","name":"Street interviews — Global Brand Ambassadors & Event Coverage | ATH Studio","url":"https://ath.camera/ambassadors","description":"Watch street interviews from Seoul. See how our brand ambassadors turn conversations with people into social videos.","isPartOf":{"@id":"https://ath.camera/#website"}},{"@type":"Service","name":"Global Brand Ambassadors & Event Coverage","serviceType":"Global Brand Ambassadors & Event Coverage","provider":{"@id":"https://ath.camera/#studio"},"url":"https://ath.camera/ambassadors","description":"Hire brand ambassadors for live demos, event videos and community outreach. See how ATH Studio represents apps and consumer brands worldwide.","audience":[{"@type":"Audience","audienceType":"Apps and fintech teams"},{"@type":"Audience","audienceType":"Consumer brands"},{"@type":"Audience","audienceType":"Community teams"}]}]}</script>
+<link rel="icon" type="image/png" sizes="96x96" href="media/ath-icon.png"><link rel="stylesheet" href="style.css?v=paths15">
+<script defer src="activations.js?v=paths15"></script><script defer src="previews.js?v=paths15"></script><script defer src="app.js?v=paths15"></script><link rel="stylesheet" href="theme.css?v=paths15"><script defer src="theme.js?v=paths15"></script><script defer src="message.js?v=paths15"></script><meta name="google-site-verification" content="vC552hNdFY_Tz6fxU_hffGBICVqzzgnL51Wm6FLjQC0" />
 <script defer src="events.js"></script>
 </head>
 <body data-inbox="https://ath-inbox-production.up.railway.app/api/request" data-film="seoul-interview" class="activations ongoing"><header><a href="/" class="logo" aria-label="ATH Studio home"><img src="media/ath-icon.png" alt="">ATH Studio</a>
-<details class="services"><summary aria-label="Services"><span>Services</span></summary><nav aria-label="Services"><a href="/">Studio home</a><a href="clips.html">Short videos</a><a href="launch.html">Launch videos</a><a href="interviews.html">Interviews</a><a href="activations.html" aria-current="page">Brand ambassadors</a></nav></details><a class="next" href="clips.html" aria-label="Next service, Short videos"><span>Short videos</span> →</a>
+<details class="services"><summary aria-label="Services"><span>Services</span></summary><nav aria-label="Services"><a href="/">Studio home</a><a href="/clips">Short videos</a><a href="/launch">Launch videos</a><a href="/interviews">Interviews</a><a href="/ambassadors" aria-current="page">Brand ambassadors</a></nav></details><a class="next" href="/clips" aria-label="Next service, Short videos"><span>Short videos</span> →</a>
 <a class="btn dark" href="https://calendly.com/athcamera" rel="noopener" target="_blank">Book a call</a></header>
 <main><nav class="programs" aria-label="Ways to work together">
-<a href="activations.html" aria-current="page">Brand ambassadors</a>
-<a href="activation.html">Activations</a></nav><section class="hero"><h1>Your brand. <em>Worldwide.</em></h1><p>We represent your brand at events worldwide, create videos and keep the conversation going online.</p><button class="btn primary request">Plan a partnership</button></section>
+<a href="/ambassadors" aria-current="page">Brand ambassadors</a>
+<a href="/activations">Activations</a></nav><section class="hero"><h1>Your brand. <em>Worldwide.</em></h1><p>We represent your brand at events worldwide, create videos and keep the conversation going online.</p><button class="btn primary request">Plan a partnership</button></section>
 <section id="work" class="case">
  <div class="proof">
  <div class="featured"><div class="label"><button data-feature="0" aria-pressed="false">Seoul recap</button><button data-feature="1" aria-pressed="true">Street interviews</button></div>

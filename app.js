@@ -150,7 +150,7 @@ ${activation?'':more}
 <section id="faq" class="split"><h2>FAQ</h2><div>${page.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
 <section class="end"><h2>Prefer a call?</h2>${$('header .btn').outerHTML}</section>`
 const campaign=new URLSearchParams(location.search).get('utm_campaign')?.slice(0,80)||''
-if(campaign) for(const link of all('a[href*=".html"],a[href="/"]')){
+if(campaign) for(const link of all('a[href*=".html"],a[href^="/"]')){
  const url=new URL(link.href)
  url.searchParams.set('utm_campaign',campaign)
  link.href=url.href
