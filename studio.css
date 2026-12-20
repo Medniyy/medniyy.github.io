@@ -80,36 +80,38 @@ nav a:hover,nav a:focus-visible{color:var(--blue)}
 }
 @media(prefers-reduced-motion:reduce){nav h2,.film{transition:none}}
 
-/* The source and the triptych share one uncropped 722:416 frame. */
+
 nav a .film.reveal{aspect-ratio:722/416;width:100%;height:auto;background:#18191d;isolation:isolate}
-.reveal video,.reveal .loop-preview,.original-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-.triptych{position:absolute;inset:0;background:#191a1e url(media/split-poster.webp) center/contain no-repeat}
-.triptych:after,.triptych:before{content:"";position:absolute;z-index:1;top:0;bottom:0;width:1.7%;background:#191a1e;pointer-events:none}
-.triptych:before{left:32.25%}
-.triptych:after{right:32.25%}
-.original-shot{background:#191a1e;object-fit:cover}
-.reveal.ready{--cycle:16s cubic-bezier(.55,0,.18,1) infinite}
-.reveal.ready .original-shot{animation:source-slide var(--cycle)}
-.reveal.ready .triptych{animation:clips-slide var(--cycle)}
+.reveal video,.reveal .loop-preview,.original-shot{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;pointer-events:none}
 nav a:hover .reveal video{transform:none}
-@keyframes source-slide{
- 0%,18%{transform:translate3d(0,0,0)}
- 25%{transform:translate3d(0,100%,0);animation-timing-function:steps(1,end)}
- 50%,93%{transform:translate3d(0,-100%,0)}
- 100%{transform:translate3d(0,0,0)}
-}
-@keyframes clips-slide{
- 0%,18%{transform:translate3d(0,-99.65%,0)}
- 25%,93%{transform:translate3d(0,0,0)}
- 100%{transform:translate3d(0,99.65%,0)}
-}
-.reveal .triptych video{max-height:none;object-fit:cover}
-@media(prefers-reduced-motion:reduce){
- .reveal.ready .original-shot{animation:fade-source .6s 2.9s both}
- .reveal.ready .triptych{animation:none}
- @keyframes fade-source{to{opacity:0}}
-}
+.triptych{position:absolute;inset:0;display:flex;justify-content:space-between}
+.short{position:relative;overflow:hidden;width:33.333%;background:#191a1e;border:1px solid #212128;border-radius:9px}
+.short:nth-child(2){--from:102%;--wait:2.12s}
+.short:last-child{--wait:2.29s}
+nav p{font-size:clamp(16px,1.22vw,18px);line-height:1.45}
+.intro p span{display:inline-block}
 @media(max-width:760px) and (orientation:portrait){
- nav a .film.reveal{border-radius:14px}
+ nav a .film.reveal{border-radius:15px}
  nav a:first-child{gap:2.6dvh;padding-block:3dvh 4dvh}
+ nav p{font-size:clamp(16px,2.25dvh,20px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .intro p span{animation:word-in .38s calc(.06s + var(--word)*.083s) both}
+ nav a{animation:service-in .49s calc(1.14s + var(--order,0)*.085s) cubic-bezier(.2,.65,.25,1) backwards}
+ nav a:nth-child(2){--order:1}
+ nav a:nth-child(3){--order:2}
+ nav a:nth-child(4){--order:3}
+ .short{animation:land 8s var(--wait,1.95s) cubic-bezier(.2,.7,.25,1) infinite both}
+ @keyframes word-in{from{opacity:0;transform:translateY(.35em)}}
+ @keyframes service-in{from{opacity:0;transform:translateY(14px)}}
+ @keyframes land{
+  0%{opacity:1;transform:translate3d(0,var(--from,-102%),0)}
+  8%,80%{opacity:1;transform:translate3d(0,0,0)}
+  86%,100%{opacity:0;transform:translate3d(0,0,0)}
+ }
+ @media(max-width:760px) and (orientation:portrait){
+  .home .intro p{display:block;position:absolute;z-index:2;top:42dvh;left:8%;width:84%;margin:0;font-size:clamp(23px,7vw,32px);line-height:1.28;pointer-events:none;animation:line-out .25s 1.08s forwards}
+  @keyframes line-out{to{opacity:0;visibility:hidden;transform:translateY(-8px)}}
+  nav:not(.explored) a:nth-child(2){animation:service-in .49s 1.23s backwards,lift 2.5s 3.6s ease-in-out 1}
+ }
 }

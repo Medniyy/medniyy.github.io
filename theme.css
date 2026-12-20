@@ -88,4 +88,5 @@ html[data-theme=dark]{
  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
  -webkit-mask-composite:xor;mask-composite:exclude
 }
-@media(min-resolution:2dppx){.home .film:after{padding:.5px}}
+@media(min-resolution:2dppx){.home .film:after{padding:.5px}
+ .home .film.reveal:after{padding:1px}}

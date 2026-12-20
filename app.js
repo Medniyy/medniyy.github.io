@@ -280,7 +280,9 @@ document.addEventListener('click',e=>{if(!services.contains(e.target))services.o
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape' && services.open){services.open=false;services.querySelector('summary').focus()}
 })
-services.addEventListener('focusout',e=>{if(!services.contains(e.relatedTarget))services.open=false})
+// On touch Safari, focusout may have no relatedTarget before the link's click.
+document.addEventListener('focusin',e=>{if(services.open&&!services.contains(e.target))services.open=false})
+window.addEventListener('pageshow',()=>{services.open=false})
 const form=$('form')
 form.innerHTML=`<h2>Tell us a little</h2>
 <p>What would you like help with?</p>
