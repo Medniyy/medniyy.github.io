@@ -282,7 +282,7 @@ document.addEventListener('keydown',e=>{
 })
 // On touch Safari, focusout may have no relatedTarget before the link's click.
 document.addEventListener('focusin',e=>{if(services.open&&!services.contains(e.target))services.open=false})
-window.addEventListener('pageshow',()=>{services.open=false})
+window.addEventListener('pageshow',e=>{if(e.persisted)services.open=false})
 const form=$('form')
 form.innerHTML=`<h2>Tell us a little</h2>
 <p>What would you like help with?</p>

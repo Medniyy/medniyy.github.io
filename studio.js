@@ -1,3 +1,6 @@
+function enterStudio(){document.body.classList.add('direct')}
+document.querySelector('.opening').addEventListener('click',enterStudio)
+document.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key==='Escape')enterStudio()})
 const mobile=matchMedia('(max-width:760px) and (orientation:portrait)')
 const listen=(m,f)=>m.addEventListener?m.addEventListener('change',f):m.addListener(f)
 const rail=document.querySelector('nav')
