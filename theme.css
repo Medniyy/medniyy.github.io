@@ -1,0 +1,66 @@
+html{--surface:#fff;--switch-bg:#f2f4fa;--switch-line:#e2e6f0;--switch-ink:#3046a7;color-scheme:light}
+html[data-theme=dark]{
+ color-scheme:dark;
+ --surface:#101421;--panel:#191f31;--raised:#222a40;--line:#303950;
+ --ink:#f0f3ff;--muted:#b9c2d9;--blue:#7997ff;--action:#3659eb;
+ --switch-bg:#1e263b;--switch-line:#34415e;--switch-ink:#c5d2ff
+}
+html,body{background-color:var(--surface)}
+html[data-theme=dark] body{color:var(--ink)}
+html[data-theme=dark] body.home{background-image:radial-gradient(ellipse 65% 52% at 50% 20%,#1b2645a1,transparent)}
+.theme-toggle{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;margin:0;padding:0;border-radius:50%;border:1px solid var(--switch-line);background:var(--switch-bg);color:var(--switch-ink);cursor:pointer;touch-action:manipulation}
+.theme-toggle svg{width:21px;height:21px;transition:transform .23s}
+.theme-toggle:hover{color:var(--blue,#304fff);border-color:currentColor}
+.theme-toggle:active svg{transform:scale(.85) rotate(24deg)}
+.theme-toggle:focus-visible{outline:3px solid var(--blue,#304fff);outline-offset:3px}
+[data-theme=dark] .moon,[data-theme=light] .sun{display:none}
+.intro .theme-toggle,body>.theme-toggle{position:absolute;top:max(22px,env(safe-area-inset-top));right:max(4.5vw,env(safe-area-inset-right));z-index:2}
+header .theme-toggle{order:4;margin-left:-12px}
+[data-theme=dark] :is(.intro h1 img,.logo img){box-shadow:0 0 0 1px #536087;border-radius:50%}
+[data-theme=dark] :is(p,.caption,.credit,.fit dd,.feature-actions button,.dismiss,form .extras span,form select:invalid){color:var(--muted)}
+[data-theme=dark] :is(.film,.plan,.tracks button){background-color:var(--panel)}
+[data-theme=dark] :is(.btn.dark,.tabs [aria-pressed=true],.programs a[aria-current],.featured .label button[aria-pressed=true],.choices input:checked+span){background:var(--ink);color:#141a30}
+[data-theme=dark] :is(.btn.primary,.share-copy){background:var(--action);color:#f9faff}
+[data-theme=dark] :is(dialog,form,#invitation,.services nav){color:var(--ink)}
+[data-theme=dark] :is(form,#invitation,.services nav){background:var(--panel);box-shadow:0 14px 50px #06081666}
+[data-theme=dark] :is(.choices input:not(:checked)+span,.programs a:not([aria-current]),.tabs button:not([aria-pressed=true]),.featured .label button:not([aria-pressed=true]),.services nav a:hover,.services nav a:focus-visible){background:var(--raised)}
+[data-theme=dark] .tabs button:not([aria-pressed=true]):hover{background:#303b5b}
+[data-theme=dark] .tabs button.custom{color:#9eb4ff}
+[data-theme=dark] :is(input,textarea,select){background:#12182a;color:var(--ink);border-color:#43506f}
+[data-theme=dark] :is(input,textarea)::placeholder{color:#9eaac7}
+[data-theme=dark] .channels svg path[fill=white],[data-theme=dark] .channels svg circle[fill=white]{fill:var(--surface)}
+[data-theme=dark] .tracks button:focus-visible{outline-color:var(--blue)}
+[data-theme=dark] .share :is(.preview,.download){background:var(--panel);color:var(--ink)}
+[data-theme=dark] .share small{color:var(--muted)}
+[data-theme=dark] .share #status{color:var(--blue)}
+[data-theme=dark] .share #notice{color:#ffc391}
+.share h1{padding-right:54px}
+@media(max-width:940px){header .theme-toggle{margin:0}header{gap:12px}}
+@media(max-width:760px){
+ header .theme-toggle{width:42px;height:42px}
+ [data-theme=dark] header .services summary{background:var(--raised)}
+ header{gap:8px}
+ header .btn.dark{padding:0 14px}
+ header .services nav{right:-50px}
+ body.share>.theme-toggle{top:3vh;right:16px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .home .intro{display:flex;justify-content:space-between;align-items:center;width:min(86vw,490px);margin-inline:auto}
+ .home .intro .theme-toggle{position:static;width:42px;height:42px}
+ .home h1{font-size:min(10.8vw,6dvh,60px)}
+}
+@media(max-width:395px){
+ header .btn.dark{padding:0 11px;font-size:13px;white-space:nowrap}
+ header .logo{font-size:17px;gap:4px}
+ header{gap:6px}
+}
+@media(max-width:350px){
+ header .logo{font-size:0;gap:0}
+ header .logo img{width:36px}
+ .home h1{font-size:10vw}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .intro .theme-toggle{top:10px;width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){.theme-toggle svg{transition:none}}
+

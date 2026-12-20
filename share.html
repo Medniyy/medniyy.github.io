@@ -1,5 +1,6 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Ссылки и обложки</title>
+<!doctype html><html data-theme="dark" lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101421"><script>try{if(localStorage.getItem("ath:theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
+<title>Ссылки и обложки</title>
 <link rel="icon" type="image/png" sizes="96x96" href="media/ath-icon.png">
 <style>
 @font-face{font-family:Manrope;src:url(media/Manrope.ttf);font-display:swap}
@@ -10,13 +11,13 @@ label,small{font-size:14px}select,input,button,.download{font:inherit;border:0;b
 img{display:block;width:100%}b,small{display:block;padding:0 18px 14px}small{padding:14px 18px 4px;color:#656877}
 a{text-decoration:none}button,.download{border-radius:40px;cursor:pointer;text-align:center;font-weight:800}button{background:#345df6;color:white}section{display:flex;gap:8px;margin-top:8px}
 p{font-size:14px;color:#565b66}#address{font-size:14px}#notice{color:#924615}#status{color:#2549c4}
-</style></head><body><main>
+</style><link rel="stylesheet" href="theme.css"><script defer src="theme.js"></script></head><body class="share"><main>
 <h1>Ссылки и обложки</h1>
 <label>Страница или ролик<select id="picker"></select></label>
 <a class="preview" target="_blank" rel="noopener"><img alt="" width="1200" height="630" style="height:auto"><small></small><b></b></a>
 <label>Метка рассылки, если нужна<input maxlength="80" id="campaign" placeholder="seoul-december"></label>
 <input readonly id="address" aria-label="Ссылка">
-<section><button disabled>Копировать ссылку</button><a class="download" download>Скачать JPG</a></section>
+<section><button class="share-copy" disabled>Копировать ссылку</button><a class="download" download>Скачать JPG</a></section>
 <p id="status" role="status"></p><p id="notice"></p></main>
 <script type="module">
 const $=s=>document.querySelector(s)
@@ -36,8 +37,8 @@ function update(){
 }
 picker.onchange=$('#campaign').oninput=update
 update()
-$('button').disabled=false
-$('button').onclick=async()=>{
+$('.share-copy').disabled=false
+$('.share-copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(address.value);status.textContent='Ссылка скопирована.'}
  catch{address.select();status.textContent='Скопируйте выделенный адрес.'}
 }
