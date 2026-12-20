@@ -8,7 +8,11 @@ if(campaign)for(const link of cards){
  url.searchParams.set('utm_campaign',campaign)
  link.href=url.href
 }
-let index=0
+let index=0, warm=!mobile.matches
+function warmNext(){
+ if(!warm){warm=true;update()}
+}
+setTimeout(warmNext,1600)
 cards.forEach((card,i)=>{
  card.addEventListener('click',e=>{
   if(mobile.matches && i!==index){e.preventDefault();go(i)}
@@ -24,16 +28,26 @@ function update(){
  cards.forEach((card,i)=>{
   const selected=i===index
   card.classList.toggle('active',selected)
-  for(const v of card.querySelectorAll('video'))athPreviews.set(v,!mobile.matches||Math.abs(i-index)<=1)
+  for(const v of card.querySelectorAll('video'))athPreviews.set(v,!mobile.matches||selected||(warm&&Math.abs(i-index)===1))
  })
 }
 function sync(){
- const distance=card=>Math.abs(card.offsetTop-cards[0].offsetTop-rail.scrollTop)
- const i=mobile.matches?cards.reduce((best,card,n)=>distance(card)<distance(cards[best])?n:best,0):0
- if(i!==index){index=i;rail.classList.add("explored");update()}
+ if(!mobile.matches){index=0;return}
+ const top=rail.scrollTop
+ const positions=cards.map(card=>card.offsetTop-cards[0].offsetTop)
+ let nearest=0
+ positions.forEach((pos,i)=>{
+  if(Math.abs(pos-top)<Math.abs(positions[nearest]-top))nearest=i
+  const adjacent=positions[i+(top>pos?1:-1)]
+  const d=Math.min(1,Math.abs(top-pos)/(Math.abs(adjacent-pos)||1))
+  cards[i].style.setProperty('--focus',(1-d*d*(3-2*d)).toFixed(4))
+ })
+ if(nearest!==index){index=nearest;update()}
 }
-rail.addEventListener('pointerdown',()=>rail.classList.add('explored'),{once:true})
-rail.addEventListener('scroll',sync,{passive:true})
+rail.addEventListener('pointerdown',warmNext,{once:true})
+rail.addEventListener('scroll',()=>{warmNext();sync()},{passive:true})
+window.addEventListener('resize',sync)
+document.fonts?.ready.then(sync)
 rail.addEventListener('keydown',e=>{
  if(!mobile.matches||!['ArrowUp','ArrowDown'].includes(e.key))return
  e.preventDefault()

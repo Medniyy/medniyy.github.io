@@ -70,12 +70,15 @@ nav a:hover,nav a:focus-visible{color:var(--blue)}
  nav a[href^="launch.html"] .film{height:auto;aspect-ratio:810/480;width:min(100%,60dvh)}
  nav a[href^="launch.html"] video{object-fit:contain}
  nav p{font-size:clamp(14px,2.1dvh,18px);max-width:26ch;margin:0;text-wrap:balance}
- nav a:not(.active) h2{opacity:.75;transform:scale(.82)}
- nav a:not(.active) .film{opacity:.68;transform:scale(.94);transform-origin:top}
+ nav a{--focus:0}
+ nav a:first-child{--focus:1}
+ nav a h2{opacity:calc(.78 + .22 * var(--focus));transform:scale(calc(.88 + .12 * var(--focus)))}
+ nav a .film{opacity:calc(.72 + .28 * var(--focus));transform:scale(calc(.95 + .05 * var(--focus)));transform-origin:50% 0}
+ nav a h2,nav a .film{transition:opacity .16s ease-out,transform .16s ease-out}
 
 }
 
-@media(prefers-reduced-motion:reduce){nav h2,.film{transition:none}}
+@media(prefers-reduced-motion:reduce){nav a h2,nav a .film{transform:none;transition:none}}
 
 
 nav a .film.reveal{aspect-ratio:722/416;width:100%;height:auto;background:#18191d;isolation:isolate}

@@ -10,7 +10,7 @@ const pages = {
   title:'One interview. <em>10 clips.</em>',
   intro:'Join us for one call or send an existing recording. We turn it into a month of short videos in your style.',
   cta:'Plan my clips',
-  choices:['Record with ATH Studio','I have a recording','Help me decide'],
+  choices:['Turn my recording into clips','Record a call with me','Help me decide'],
   steps:[
     ['We prep','We study your product and write questions your audience cares about.'],
     ['You talk','Join one remote interview. Already have a podcast or video? Just send the link.'],
@@ -44,7 +44,7 @@ const pages = {
   title:'You talk. <em>We edit.</em>',
   intro:'Send a recording or join us for a remote interview. We’ll deliver a polished episode and short clips for social.',
   cta:'Plan my edit',
-  choices:['Record with ATH Studio','Edit my footage','Both'],
+  choices:['Record an interview','Edit my footage','Record and edit'],
   steps:[
     ['Send a link or join a call','Share your footage, or let us prepare the questions and record the interview with you online.'],
     ['We shape the story','We tighten the conversation, clean up audio and match the cameras. You review the first cut.'],
@@ -249,7 +249,6 @@ function showFilm(id){
 }
 player.onclose=()=>{video.pause();video.removeAttribute('src');video.load();previews()}
 contact.onclose=()=>{
- if(!form.querySelector('input'))form.innerHTML=initialForm
  previews()
 }
 document.addEventListener('click',e=>{
@@ -273,7 +272,7 @@ document.addEventListener('click',e=>{
   configureRequest(!!target.closest('.custom'))
   contact.showModal();previews()
  }
- if(target.closest('.close')||target.matches('dialog'))target.closest('dialog').close()
+ if((target.closest('.close')||target.matches('dialog'))&&!(sending&&target.closest('#contact')))target.closest('dialog').close()
 })
 const services=$('.services')
 document.addEventListener('click',e=>{if(!services.contains(e.target))services.open=false})
@@ -283,42 +282,106 @@ document.addEventListener('keydown',e=>{
 // On touch Safari, focusout may have no relatedTarget before the link's click.
 document.addEventListener('focusin',e=>{if(services.open&&!services.contains(e.target))services.open=false})
 window.addEventListener('pageshow',e=>{if(e.persisted)services.open=false})
-const form=$('form')
-form.innerHTML=`<h2>Tell us a little</h2>
-<p>What would you like help with?</p>
-<div class="choices">${page.choices.map((text,i)=>`<label><input type="radio" name="choice" value="${text}" ${i===0?'checked':''}><span>${text}</span></label>`).join('')}</div>
-<label>Your email<input name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required></label>
-<label>${activation&&ongoing?'Monthly budget':'Project budget'} (USD)
-<select name="budget" required><option value="" disabled selected>Select a range</option><option>Under $1,000</option><option>$1,000 – $2,499</option><option>$2,500 – $4,999</option><option>$5,000 – $9,999</option><option>$10,000+</option></select></label>
-<details class="extras"><summary>Add a link or a note <span>(optional)</span></summary>
-<label>${launch||activation?'Website or product':'Website, podcast or video'}<input name="link" placeholder="Paste a link" maxlength="700"></label>
-<label>Anything else?<textarea name="note" rows="2" placeholder="${activation?'Your audience, location or date':'A few words about you or your project'}" maxlength="700"></textarea></label>
-</details>
-<button class="btn primary">Send request</button>
-<p role="status">We’ll reply with a suggested approach and a quote.</p>`
-const initialForm=form.innerHTML
-form.addEventListener('change',e=>{if(e.target.name==='budget')window.athEvent?.('budget-selected')})
-function configureRequest(custom){
- const choices=custom?['One video','Ongoing content','Help me decide']:page.choices
- const previous=form.querySelector('input:checked')?.value
- form.querySelector('h2').textContent=custom?'What’s your idea?':'Tell us a little'
- form.querySelector('p').textContent=custom?'What do you have in mind?':'What would you like help with?'
- form.querySelector('.choices').innerHTML=choices.map((text,i)=>`<label><input type="radio" name="choice" value="${text}" ${(choices.includes(previous)?text===previous:i===0)?'checked':''}><span>${text}</span></label>`).join('')
- form.querySelector('textarea').placeholder=custom?'What would you like your audience to do?':activation?'Your audience, location or date':'A few words about you or your project'
+const form=$('#contact form')
+const monthly=activation&&ongoing
+const offers={
+ clips:'We’ll suggest what to record, how many clips to make and what it’ll cost.',
+ launch:'We’ll suggest a video format, a creative direction and a price.',
+ interviews:'We’ll recommend a recording or editing plan and send a quote.',
+ activations:monthly?'We’ll suggest a monthly plan for your brand and what it’ll cost.':'We’ll suggest an event idea and estimate what it’ll cost to run.'
 }
-
-if(location.hash==='#request' && location.protocol!=='file:'){
- if(launch && new URLSearchParams(location.search).get('project')==='activation'){
-  form.querySelector('h2').textContent='Plan a brand activation'
-  form.querySelector('p').textContent='What are you planning?'
-  form.querySelector('.choices').innerHTML=['Brand activation','Event activation','Activation ideas'].map((name,i)=>`<label><input type="radio" name="choice" value="${name}" ${i?'':'checked'}><span>${name}</span></label>`).join('')
-  form.querySelector('textarea').placeholder='Tell us about your audience, location or date'
+const budgets=['Under $1,000','$1,000 – $2,499','$2,500 – $4,999','$5,000 – $9,999','$10,000+']
+let step=0, sending=false, draftType=''
+form.noValidate=true
+function configureRequest(custom=false,eventBrief=false){
+ if(sending)return
+ const type=eventBrief?'event':custom?'custom':'standard'
+ const choices=eventBrief?['Plan an activation','Run an event','Help me decide']:custom?['One video','Ongoing content','Help me decide']:page.choices
+ if(type!==draftType){
+  draftType=type
+  form.innerHTML=`
+   <div class="step-head"><button type="button" data-back>Back</button><span class="step-count"></span></div>
+   <div class="step-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+   <div data-step>
+    <h2 tabindex="-1" autofocus>How can we help?</h2>
+    <p>${eventBrief?offers.activations:offers[service]}</p>
+    <input type="hidden" name="choice">
+    <div class="pick-list">${choices.map(text=>`<button type="button" data-choice aria-pressed="false">${text}</button>`).join('')}</div>
+   </div>
+   <div data-step hidden>
+    <h2 tabindex="-1">Where should we send your plan?</h2>
+    <label>Your email<input name="email" type="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="you@company.com" maxlength="254" required pattern=".+@.+[.].+"></label>
+    <button type="button" class="btn primary" data-next>Continue</button>
+   </div>
+   <div data-step hidden>
+    <h2 tabindex="-1">Anything to add?</h2>
+    <p>A link or a quick note can help us tailor your plan. Both are optional.</p>
+    <div class="pick-list" data-prompt>
+     <button type="button" data-add>Yes, add a link or note</button>
+     <button type="button" data-skip>No, skip this</button>
+    </div>
+    <div data-extra hidden>
+     <label>${launch||activation?'Website or product link':'Website, podcast or video link'}<input name="link" inputmode="url" placeholder="Paste a link" maxlength="700"></label>
+     <label>Note<textarea name="note" rows="2" maxlength="700" placeholder="${eventBrief||activation?'Your audience, location or date':custom?'What do you want your audience to do?':'What would you like to achieve?'}"></textarea></label>
+     <button type="button" class="btn primary" data-next>Continue</button>
+    </div>
+   </div>
+   <div data-step hidden>
+    <h2 tabindex="-1">What’s your ${monthly?'monthly':'project'} budget?</h2>
+    <p>Choose a range in USD so we can recommend a plan that fits.</p>
+    <div class="pick-list">${budgets.map(text=>`<label><input type="radio" name="budget" required value="${text}"><span>${text}</span></label>`).join('')}</div>
+    <button type="submit" class="btn primary" disabled>Send request</button>
+    <p role="status"></p>
+   </div>`
  }
+ goToStep(0)
+}
+function goToStep(n){
+ step=n
+ const panels=form.querySelectorAll('[data-step]')
+ panels.forEach((el,i)=>el.hidden=i!==n)
+ form.querySelector('[data-back]').hidden=!n
+ form.querySelector('.step-count').textContent='Step '+(n+1)+' of 4'
+ form.querySelectorAll('.step-track i').forEach((el,i)=>el.classList.toggle('filled',i<=n))
+ form.scrollTop=0
+ if(contact.open)panels[n].querySelector(n===1?'input':'h2').focus({preventScroll:true})
+}
+function advance(){
+ if(step===1&&!form.elements.email.reportValidity())return
+ if(step===1||step===2)goToStep(step+1)
+}
+form.addEventListener('click',e=>{
+ const button=e.target.closest('button')
+ if(!button||sending)return
+ if(button.matches('[data-choice]')){
+  form.elements.choice.value=button.textContent
+  form.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',b===button))
+  goToStep(1)
+ }else if(button.matches('[data-next],[data-skip]'))advance()
+ else if(button.matches('[data-add]')){
+  form.querySelector('[data-prompt]').hidden=true
+  form.querySelector('[data-extra]').hidden=false
+  form.elements.link.focus()
+ }else if(button.matches('[data-back]'))goToStep(step-1)
+})
+form.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.isComposing&&e.target.matches('input[name=email],input[name=link]')){
+  e.preventDefault()
+  advance()
+ }
+})
+form.addEventListener('change',e=>{
+ if(e.target.name==='budget'){
+  form.querySelector('[type=submit]').disabled=false
+  window.athEvent?.('budget-selected')
+ }
+})
+contact.addEventListener('cancel',e=>{if(sending)e.preventDefault()})
+if(location.hash==='#request' && location.protocol!=='file:'){
+ configureRequest(false,launch && new URLSearchParams(location.search).get('project')==='activation')
  contact.showModal()
- contact.addEventListener('close',()=>{
-  form.innerHTML=initialForm
-  history.replaceState(null,'',location.pathname+location.search)
- },{once:true})
+ previews()
+ contact.addEventListener('close',()=>history.replaceState(null,'',location.pathname+location.search),{once:true})
 }
 // Offer help once, after a quiet stretch on a visible page.
 const invitation=document.createElement('aside')
@@ -372,21 +435,33 @@ function requestData(form){
 }
 form.onsubmit=async e=>{
  e.preventDefault()
- const submit=form.querySelector('button'),status=form.querySelector('[role=status]')
+ if(sending||!form.elements.choice?.value)return
+ if(step!==3){advance();return}
+ if(!form.elements.email.checkValidity()){goToStep(1);form.elements.email.reportValidity();return}
+ if(!form.reportValidity())return
+ const submit=form.querySelector('[type=submit]'),status=form.querySelector('[role=status]')
+ const body=JSON.stringify(requestData(form))
+ sending=true
+ form.inert=true
  submit.disabled=true
  status.textContent='Sending…'
  try{
   const response=await fetch(document.body.dataset.inbox||'/api/request',{
     method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify(requestData(form)),signal:AbortSignal.timeout(10000)
+    body,signal:AbortSignal.timeout(10000)
   })
   if(response.status!==201)throw Error()
   window.athEvent?.('request-sent')
+  draftType=''
   form.innerHTML='<h2>Request received.</h2><p>Thanks for telling us about your project. We’ll follow up by email.</p><button type="button" class="btn dark">Done</button>'
   form.querySelector('button').onclick=()=>contact.close()
  }catch{
   window.athEvent?.('request-error')
   submit.disabled=false
   status.innerHTML='We couldn’t save your request. Please try again or <a href="https://calendly.com/athcamera" target="_blank" rel="noopener">book a call</a>.'
+ }finally{
+  sending=false
+  form.inert=false
+  if(contact.open)(submit.isConnected?submit:form.querySelector('button')).focus({preventScroll:true})
  }
 }

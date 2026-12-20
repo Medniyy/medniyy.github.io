@@ -16,10 +16,10 @@ window.athPreviews=(()=>{
   img.className='loop-preview'
   img.alt=''
   img.setAttribute('aria-hidden','true')
-  img.onerror=()=>img.remove()
+  img.onerror=()=>{img.remove();if(state.img===img)state.img=null}
   img.onload=()=>{if(state.img===img&&state.active){v.after(img);v.autoplay=false;v.pause()}}
   state.img=img
-  img.src=v.getAttribute('src').replace(/^media\/(?!loop-)/,'media/loop-').replace('.mp4','.webp')
+  img.src=v.getAttribute('src').replace('loop-tile-','loop-').replace(/^media\/(?!loop-)/,'media/loop-').replace('.mp4','.webp')
  }
  function attempt(v,state){
   if(!state.active||document.hidden)return
@@ -29,7 +29,7 @@ window.athPreviews=(()=>{
   v.playsInline=true
   v.setAttribute('webkit-playsinline','')
   v.autoplay=true
-  if(!state.timer&&!state.img)state.timer=setTimeout(()=>fallback(v,state),900)
+  if(!state.timer&&!state.img)state.timer=setTimeout(()=>fallback(v,state),small?3200:1200)
   try{v.play()?.catch(()=>fallback(v,state))}catch{fallback(v,state)}
  }
  function set(v,on){
@@ -45,7 +45,7 @@ window.athPreviews=(()=>{
    v.addEventListener('pause',()=>{if(state.active&&!document.hidden)fallback(v,state)})
    v.addEventListener('error',()=>fallback(v,state))
    v.addEventListener('waiting',()=>{
-    if(state.active&&!state.timer&&!state.img)state.timer=setTimeout(()=>fallback(v,state),900)
+    if(state.active&&!state.timer&&!state.img)state.timer=setTimeout(()=>fallback(v,state),small?3200:1200)
    })
   }
   if(!on||document.hidden){
