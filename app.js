@@ -430,9 +430,9 @@ function dismissInvitation(){
 }
 function scheduleInvitation(){
  clearTimeout(idleTimer)
- if(offered || document.hidden || player.open || contact.open)return
+ if(offered || document.hidden || player.open || contact.open || document.querySelector("#quick[open]"))return
  idleTimer=setTimeout(()=>{
-  if(document.hidden || player.open || contact.open || offered)return
+  if(document.hidden || player.open || contact.open || document.querySelector("#quick[open]") || offered)return
   finishInvitation()
   invitation.hidden=false
  },20000)
@@ -441,7 +441,7 @@ for(const event of ['pointermove','pointerdown','keydown','scroll','visibilitych
  document.addEventListener(event,scheduleInvitation,{passive:true})
 }
 document.addEventListener('click',e=>{
- if(e.target.closest('.request,.dismiss,a[href*="calendly.com"]'))dismissInvitation()
+ if(e.target.closest('.message-us,.request,.dismiss,a[href*="calendly.com"]'))dismissInvitation()
  else if(e.target.closest('[data-id]'))invitation.hidden=true
 })
 document.addEventListener('keydown',e=>{
@@ -474,7 +474,22 @@ form.onsubmit=async e=>{
   if(response.status!==201)throw Error()
   window.athEvent?.('request-sent')
   draftType=''
-  form.innerHTML='<h2>Request received.</h2><p>Thanks for telling us about your project. We’ll follow up by email.</p><button type="button" class="btn dark">Done</button>'
+  const [title,details]={
+   clips:['Your clip plan is next.','We’ll review your link and suggest topics, a clip count and a price.'],
+   launch:['Let’s plan your video.','We’ll review your project and suggest a format, a creative direction and a price.'],
+   interviews:['Let’s shape your interview.','We’ll review your link and recommend a recording or editing plan with a quote.'],
+   activations:monthly?['Let’s plan your brand presence.','We’ll suggest where to represent your brand, what to post and a monthly budget.']:['Let’s plan your activation.','We’ll suggest an activity for your audience and estimate what it’ll cost.']
+  }[service]
+  const recipient=form.elements.email.value
+  form.innerHTML=`<div class="confirmation">
+   <div class="sent-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Brief received</div>
+   <h2 tabindex="-1">${title}</h2>
+   <p>${details}</p>
+   <p>Look for our email at <strong></strong>.</p>
+   <a class="btn primary" href="https://calendly.com/athcamera" target="_blank" rel="noopener">Book a call</a>
+   <button type="button">Back to the site</button>
+  </div>`
+  form.querySelector('strong').textContent=recipient
   form.querySelector('button').onclick=()=>contact.close()
  }catch{
   window.athEvent?.('request-error')
@@ -483,6 +498,6 @@ form.onsubmit=async e=>{
  }finally{
   sending=false
   form.inert=false
-  if(contact.open)(submit.isConnected?submit:form.querySelector('button')).focus({preventScroll:true})
+  if(contact.open)(submit.isConnected?submit:form.querySelector('h2')).focus({preventScroll:true})
  }
 }

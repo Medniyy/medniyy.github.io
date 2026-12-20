@@ -102,3 +102,26 @@ html[data-theme=dark]{
   border-inline:2px solid #222533aa;border-radius:0
  }
 }
+
+.message-us{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;min-height:44px}
+.ask{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:16px;letter-spacing:-.02em;font-weight:600;vertical-align:middle}
+.home .ask{position:fixed;z-index:3;bottom:max(20px,env(safe-area-inset-bottom));right:4.5vw;background:var(--ink);color:var(--surface);padding:0 20px;height:48px;border-radius:30px;box-shadow:0 5px 20px #0002}
+.hero .ask{margin-left:22px}
+.message-us:hover{text-decoration:underline}
+#quick{padding:0;border:none;border-radius:24px;width:min(448px,94vw);max-height:92dvh;overflow:auto;background:var(--panel,#fff);color:var(--ink);font:inherit;letter-spacing:-.025em}
+#quick::backdrop{background:#080911ce;backdrop-filter:blur(8px)}
+#quick form{width:100%;margin:0;padding:28px;max-height:none;box-shadow:none}
+#quick h2{font-size:30px;text-align:left;letter-spacing:-.05em;padding-right:30px;line-height:1.15}
+#quick label{display:block;margin:18px 0 0;font-size:15px}
+#quick textarea,#quick input{display:block;width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid #898995;margin-top:6px;resize:vertical}
+#quick p{font-size:14px;line-height:1.5;margin:15px 0;overflow-wrap:anywhere}
+#quick p:empty{display:none}
+#quick button{font:inherit;cursor:pointer;border:0}
+#quick .quick-close{position:absolute;right:10px;top:12px;width:44px;height:44px;color:inherit;background:none;font-size:26px}
+#quick .btn{display:flex;align-items:center;justify-content:center;width:100%;border-radius:32px;height:52px;background:var(--action,#304fff);color:white}
+@media(max-width:600px){
+ .hero .ask{display:flex;margin:8px auto 0}
+ #quick form{padding:22px}
+ .home .ask{bottom:max(12px,env(safe-area-inset-bottom));height:44px;padding:0 16px;font-size:15px;right:7vw}
+}
+@media(orientation:landscape) and (max-height:540px){.home .ask{bottom:4px;min-height:32px;height:32px;font-size:14px}}
