@@ -16,7 +16,7 @@ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.
 nav a{display:grid;grid-template-columns:1fr;align-content:start}
 .film{position:relative;grid-column:1/-1;border-radius:18px;overflow:hidden;background:#eee;margin-bottom:16px}
 video{display:block;width:100%;aspect-ratio:722/416;object-fit:cover;transition:transform .5s}
-nav a:hover video{transform:scale(1.035)}
+@media(hover:hover) and (pointer:fine){nav a:hover video{transform:scale(1.035)}}
 h2{font-size:clamp(22px,2.4vw,35px);letter-spacing:-.06em;line-height:1.15}
 nav p{margin-top:7px;font-size:clamp(14px,1.1vw,16px);text-wrap:pretty}
 nav a:hover,nav a:focus-visible{color:var(--blue)}
@@ -55,26 +55,26 @@ nav a:hover,nav a:focus-visible{color:var(--blue)}
 
 @media(max-width:760px){.intro p{display:none}}
 @media(max-width:760px) and (orientation:portrait){
- main{width:100%;height:100dvh;min-height:0;display:grid;grid-template-rows:1fr min(79dvh,810px) 4dvh;gap:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);text-align:center}
+ main{width:100%;height:100svh;min-height:0;display:grid;grid-template-rows:1fr min(79svh,810px) 4svh;gap:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);text-align:center}
  .intro{align-self:center}
- h1{font-size:min(12.7vw,6.5dvh,60px)}
+ h1{font-size:min(12.7vw,6.5svh,60px)}
  nav{position:relative;display:flex;flex-direction:column;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior-y:contain;gap:0;width:min(86vw,490px);min-height:0;margin:0 auto;mask-image:linear-gradient(black 76%,transparent)}
  nav::-webkit-scrollbar{display:none}
- nav a{flex:none;min-height:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:clamp(10px,2dvh,20px);padding:2.8dvh 0 3dvh;outline-offset:-3px}
+ nav a{flex:none;min-height:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:clamp(10px,2svh,20px);padding:2.8svh 0 3svh;outline-offset:-3px}
  nav a:last-child{min-height:100%}
  nav a:hover video{transform:none}
  .description{display:contents}
- h2{order:-1;font-size:clamp(28px,min(9.6vw,5dvh),44px);letter-spacing:-.06em;color:var(--ink);transition:opacity .25s,transform .3s}
- .film{margin:0;width:100%;min-height:0;flex:0 0 auto;height:min(38dvh,76vw,395px);border-radius:22px;transition:opacity .3s,transform .3s}
+ h2{order:-1;font-size:clamp(28px,min(9.6vw,5svh),44px);letter-spacing:-.06em;color:var(--ink)}
+ .film{margin:0;width:100%;min-height:0;flex:0 0 auto;height:min(38svh,76vw,395px);border-radius:22px}
  .film video{height:100%;width:100%;aspect-ratio:auto}
- nav a:is([href^="launch.html"],[href^="/launch"]) .film{height:auto;aspect-ratio:810/480;width:min(100%,60dvh)}
- nav a:is([href^="launch.html"],[href^="/launch"]) video{object-fit:contain}
- nav p{font-size:clamp(14px,2.1dvh,18px);max-width:26ch;margin:0;text-wrap:balance}
+ nav a:is([href^="launch.html"],[href^="/launch"]) .film{height:auto;aspect-ratio:810/480;width:min(100%,60svh)}
+ nav a:is([href^="launch.html"],[href^="/launch"]) :is(video,.loop-preview){object-fit:contain}
+ nav p{font-size:clamp(14px,2.1svh,18px);max-width:26ch;margin:0;text-wrap:balance}
  nav a{--focus:0}
  nav a:first-child{--focus:1}
- nav a h2{opacity:calc(.78 + .22 * var(--focus));transform:scale(calc(.88 + .12 * var(--focus)))}
- nav a .film{opacity:calc(.72 + .28 * var(--focus));transform:scale(calc(.95 + .05 * var(--focus)));transform-origin:50% 0}
- nav a h2,nav a .film{transition:opacity .16s ease-out,transform .16s ease-out}
+ nav a h2{opacity:calc(.78 + .22 * var(--focus))}
+ nav a .film{opacity:calc(.72 + .28 * var(--focus))}
+ nav a h2,nav a .film{transition:opacity .16s ease-out}
 
 }
 
@@ -96,8 +96,8 @@ nav p{font-size:clamp(16px,1.26vw,19px);line-height:1.43;font-weight:500;letter-
 
 @media(max-width:760px) and (orientation:portrait){
  nav a .film.reveal{border-radius:20px}
- nav a:first-child{gap:2.6dvh;padding-block:3dvh 4dvh}
- nav p{font-size:clamp(16px,2.25dvh,20px)}
+ nav a:first-child{gap:2.6svh;padding-block:3svh 4svh}
+ nav p{font-size:clamp(16px,2.25svh,20px)}
 }
 
 
