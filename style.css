@@ -190,7 +190,7 @@ nav .section:first-of-type,nav a:nth-child(4){border-left:1px solid var(--line);
  .interviews .tabs button{font-size:clamp(10px,3vw,12px)}
  .more.split>div+div p{margin:14px 0 20px}
 }
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html:not(.motion-enabled) *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 header{border:0;justify-content:flex-start;flex-wrap:nowrap;gap:26px}
 header .btn{margin-left:auto}
 .services{position:relative;z-index:5}
@@ -358,3 +358,28 @@ form .extras[open] summary:before{content:'−'}
 form .extras summary:after{display:none}
 form .extras span,form select:invalid{color:#62646d}
 form .extras textarea{resize:vertical}
+
+.label,.proof .label,.portfolio .results div{font-size:clamp(16px,1.35vw,19px);font-weight:750}
+.feature-actions,.tabs button,footer{font-size:16px}
+.postgrid span{font-size:clamp(14px,1.1vw,16px)}
+.video small{font-size:13px}
+footer a:first-child{font-weight:800;letter-spacing:-.05em}
+@media(max-width:760px){
+ footer{flex-direction:column;justify-content:center;gap:0;padding:24px 0 max(32px,env(safe-area-inset-bottom));font-size:16px}
+ footer a{display:flex;align-items:center;min-height:44px}
+ footer a:first-child{font-size:22px;margin-bottom:4px}
+ footer a:last-child{color:var(--blue)}
+ .featured .label button{padding:9px 11px;font-size:15px}
+ .feature-actions{font-size:15px}
+ .interviews .tabs button,.tabs button{font-size:14px;min-height:44px;line-height:1.15}
+ .ongoing .postgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ongoing .postgrid a,.postgrid a{aspect-ratio:1.35}
+ .postgrid span{padding:30px 8px 8px;font-size:14px}
+ .video small{font-size:12px;padding:2px 4px}
+ .after .video small{top:6px;bottom:auto}
+ .portfolio .results div{font-size:16px}
+}
+@media(max-width:360px){
+ .interviews .tabs{grid-template-columns:repeat(2,1fr)}
+ .featured .label button{font-size:14px;padding:8px}
+}

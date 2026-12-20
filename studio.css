@@ -13,7 +13,7 @@ p,.activation{color:#54555e}
 .intro p{margin:1.7vh auto 0;font-size:clamp(15px,1.45vw,20px);text-wrap:balance}
 nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.8vw,32px)}
 nav a{display:grid;grid-template-columns:1fr;align-content:start}
-.film{grid-column:1/-1;border-radius:18px;overflow:hidden;background:#eee;margin-bottom:16px}
+.film{position:relative;grid-column:1/-1;border-radius:18px;overflow:hidden;background:#eee;margin-bottom:16px}
 video{display:block;width:100%;aspect-ratio:810/480;object-fit:cover;transition:transform .5s}
 nav a:hover video{transform:scale(1.035)}
 h2{font-size:clamp(22px,2.4vw,35px);letter-spacing:-.06em;line-height:1.15}
@@ -73,8 +73,8 @@ nav a:hover,nav a:focus-visible{color:var(--blue)}
  nav a:not(.active) .film{opacity:.68;transform:scale(.94);transform-origin:top}
 
 }
-@media(max-width:760px) and (orientation:portrait) and (prefers-reduced-motion:no-preference){
- nav:not(.explored) a:nth-child(-n+2){animation:lift 2.3s .7s ease-in-out 2}
- @keyframes lift{0%,15%,80%,100%{translate:0}45%,52%{translate:0 -2.5dvh}}
+@media(max-width:760px) and (orientation:portrait){
+ .motion-enabled nav:not(.explored) a:nth-child(-n+2){animation:lift 2.3s .7s ease-in-out 2}
+ @keyframes lift{0%,15%,80%,100%{transform:translateY(0)}45%,52%{transform:translateY(-2.5dvh)}}
 }
 @media(prefers-reduced-motion:reduce){nav h2,.film{transition:none}}

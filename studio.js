@@ -1,5 +1,5 @@
 const mobile=matchMedia('(max-width:760px) and (orientation:portrait)')
-const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+const listen=(m,f)=>m.addEventListener?m.addEventListener('change',f):m.addListener(f)
 const rail=document.querySelector('nav')
 const cards=[...rail.querySelectorAll('a')]
 const twoClips=matchMedia('(max-width:760px) and (orientation:portrait) and (min-aspect-ratio:1/3) and (max-aspect-ratio:13/25)')
@@ -10,7 +10,7 @@ function fitPreview(){
  first.src='media/'+file+'.mp4'
 }
 fitPreview()
-twoClips.addEventListener('change',()=>{fitPreview();update()})
+listen(twoClips,()=>{fitPreview();update()})
 const campaign=new URLSearchParams(location.search).get('utm_campaign')?.slice(0,80)
 if(campaign)for(const link of cards){
  const url=new URL(link.href)
@@ -27,15 +27,14 @@ cards.forEach((card,i)=>{
 function go(i){
  if(!mobile.matches)return
  const top=cards[i].offsetTop-cards[0].offsetTop
- rail.scrollTo({top,behavior:reduced.matches?'instant':'smooth'})
+ rail.scrollTo({top,behavior:athPreviews.enabled()?'smooth':'instant'})
 }
 function update(){
  cards.forEach((card,i)=>{
   const selected=i===index
   card.classList.toggle('active',selected)
   const v=card.querySelector('video')
-  if(document.hidden||reduced.matches||(mobile.matches&&!selected))v.pause()
-  else{v.muted=true;v.play().catch(()=>{})}
+  athPreviews.set(v,!mobile.matches||selected)
  })
 }
 function sync(){
@@ -60,9 +59,5 @@ rail.addEventListener('wheel',e=>{
  lastWheel=performance.now()
  go(Math.max(0,Math.min(cards.length-1,index+Math.sign(e.deltaY))))
 },{passive:false})
-mobile.addEventListener('change',()=>{sync();update()})
-reduced.addEventListener('change',update)
-document.addEventListener('visibilitychange',update)
-window.addEventListener('pageshow',()=>{sync();update()})
-update()
-
+listen(mobile,()=>{sync();update()})
+athPreviews.init(()=>{sync();update()})

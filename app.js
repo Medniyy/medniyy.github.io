@@ -160,20 +160,22 @@ let visible=false
 function previews(){
  for(const v of all('main video')){
   const card=v.closest('.video')
-  const inspecting=!activation && card && (card.matches(':focus-visible') || (matchMedia('(hover:hover)').matches && card.matches(':hover')))
-  if(reduced || inspecting || !visible || document.hidden || player.open || contact.open || v.closest('[hidden]')) v.pause()
-  else { v.muted=true; v.play().catch(()=>{}) }
+  const inspecting=!activation && card && matchMedia('(hover:hover) and (pointer:fine)').matches && card.matches(':hover')
+  athPreviews.set(v,visible&&!inspecting&&!player.open&&!contact.open&&!v.closest('[hidden]'))
  }
+}
+function refreshWork(){
+ if(visible && activation)$('#work').classList.add('run')
+ if(visible && athPreviews.enabled() && $('.demo') && !$('.demo').classList.contains('run')){
+   $('.demo').classList.add('run')
+   if(!athPreviews.small)all('.after video').forEach((v,i)=>{v.currentTime=[1.4,6,11][i]})
+ }
+ previews()
 }
 const observer=new IntersectionObserver(([entry])=>{
  visible=entry.isIntersecting
- if(visible && activation)$('#work').classList.add('run')
- if(visible && !reduced && $('.demo') && !$('.demo').classList.contains('run')){
-   $('.demo').classList.add('run')
-   all('.after video').forEach((v,i)=>{v.currentTime=[1.4,6,11][i]})
- }
- previews()
-},{threshold:.12})
+ refreshWork()
+},{threshold:0})
 observer.observe($('#work'))
 if(activation){
  for(const button of all('[data-feature]'))button.onclick=()=>{
@@ -211,7 +213,7 @@ if(!reduced){
  },{threshold:.5})
  all('.results strong,.steps strong').forEach(el=>counter.observe(el))
 }
-document.addEventListener('visibilitychange',previews)
+athPreviews.init(refreshWork)
 for(const button of all('.video')){
  for(const event of ['pointerenter','pointerleave','focus','blur']){
   button.addEventListener(event,()=>requestAnimationFrame(previews))
@@ -219,7 +221,7 @@ for(const button of all('.video')){
 }
 const highlights={shield:[8,23],bangkok:[7,22],monke:[10,24],single:[14,28],song:[10,24],anthem:[11,26]}
 if(launch)for(const el of all('article video')){
- const [start,end]=highlights[el.closest('[data-id]').dataset.id]
+ const [start,end]=athPreviews.small?[0,4.85]:highlights[el.closest('[data-id]').dataset.id]
  el.addEventListener('loadedmetadata',()=>{el.currentTime=start},{once:true})
  el.addEventListener('timeupdate',()=>{if(el.currentTime<end || el.paused)return
   const i=films.findIndex(([id])=>id===el.closest('[data-id]').dataset.id)
