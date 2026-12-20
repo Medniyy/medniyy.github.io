@@ -423,3 +423,7 @@ footer a:first-child{font-weight:800;letter-spacing:-.05em}
 .request,#contact button{-webkit-tap-highlight-color:transparent}
 .request:active{opacity:.86}
 #contact .pick-list button:active{border-color:var(--blue)}
+
+#contact #link-error{color:#b02838;font-size:14px;margin:-10px 0 12px}
+[data-theme=dark] #contact #link-error{color:#ffacb7}
+#contact input[aria-invalid=true]{border-color:currentColor}

@@ -314,17 +314,12 @@ function configureRequest(custom=false,eventBrief=false){
     <button type="button" class="btn primary" data-next>Continue</button>
    </div>
    <div data-step hidden>
-    <h2 tabindex="-1">Anything to add?</h2>
-    <p>A link or a quick note can help us tailor your plan. Both are optional.</p>
-    <div class="pick-list" data-prompt>
-     <button type="button" data-add>Yes, add a link or note</button>
-     <button type="button" data-skip>No, skip this</button>
-    </div>
-    <div data-extra hidden>
-     <label>${launch||activation?'Website or product link':'Website, podcast or video link'}<input name="link" inputmode="url" placeholder="Paste a link" maxlength="700"></label>
-     <label>Note<textarea name="note" rows="2" maxlength="700" placeholder="${eventBrief||activation?'Your audience, location or date':custom?'What do you want your audience to do?':'What would you like to achieve?'}"></textarea></label>
-     <button type="button" class="btn primary" data-next>Continue</button>
-    </div>
+    <h2 tabindex="-1">Where can we see your work?</h2>
+    <p>Share your website, social profile or a project. We’ll take a look before we suggest a plan.</p>
+    <label>Public link<input name="link" type="text" inputmode="url" enterkeyhint="next" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourbrand.com or x.com/yourbrand" maxlength="700" aria-describedby="link-error" required></label>
+    <p id="link-error" role="alert" hidden></p>
+    <label>Note (optional)<textarea name="note" rows="2" maxlength="700" placeholder="${eventBrief||activation?'Your audience, location or date':'What would you like to achieve?'}"></textarea></label>
+    <button type="button" class="btn primary" data-next>Continue</button>
    </div>
    <div data-step hidden>
     <h2 tabindex="-1">What’s your ${monthly?'monthly':'project'} budget?</h2>
@@ -346,7 +341,37 @@ function goToStep(n){
  form.scrollTop=0
  if(contact.open)panels[n].querySelector(n===1?'input':'h2').focus({preventScroll:true})
 }
+function projectLink(input){
+ const raw=input?.trim()
+ if(!raw||/[\s\\]/.test(raw))return ''
+ try{
+  const url=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw)
+  const host=url.hostname
+  if(url.username||url.password||!host.includes('.')||host.length>253)return ''
+  if(host.split('.').some(label=>!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label)))return ''
+  if(!/\.(?:[a-z]{2,63}|xn--[a-z0-9-]+)$/i.test(host)||/\.(?:local|localhost|internal|invalid|test|lan|home|onion)$/i.test(host))return ''
+  return url.href.length<=700?url.href:''
+ }catch{return ''}
+}
+function validateLink(){
+ const field=form.elements.link
+ const url=projectLink(field.value)
+ if(url){field.value=url;return true}
+ if(step!==2)goToStep(2)
+ field.setAttribute('aria-invalid','true')
+ const error=form.querySelector('#link-error')
+ error.textContent='Enter a public link, like yourbrand.com or x.com/yourbrand.'
+ error.hidden=false
+ field.focus()
+ return false
+}
+form.addEventListener('input',e=>{
+ if(e.target.name!=='link')return
+ e.target.removeAttribute('aria-invalid')
+ form.querySelector('#link-error').hidden=true
+})
 function advance(){
+ if(step===2&&!validateLink())return
  if(step===1&&!form.elements.email.reportValidity())return
  if(step===1||step===2)goToStep(step+1)
 }
@@ -357,12 +382,8 @@ form.addEventListener('click',e=>{
   form.elements.choice.value=button.textContent
   form.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',b===button))
   goToStep(1)
- }else if(button.matches('[data-next],[data-skip]'))advance()
- else if(button.matches('[data-add]')){
-  form.querySelector('[data-prompt]').hidden=true
-  form.querySelector('[data-extra]').hidden=false
-  form.elements.link.focus()
- }else if(button.matches('[data-back]'))goToStep(step-1)
+ }else if(button.matches('[data-next]'))advance()
+ else if(button.matches('[data-back]'))goToStep(step-1)
 })
 form.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&!e.isComposing&&e.target.matches('input[name=email],input[name=link]')){
@@ -438,7 +459,7 @@ form.onsubmit=async e=>{
  if(sending||!form.elements.choice?.value)return
  if(step!==3){advance();return}
  if(!form.elements.email.checkValidity()){goToStep(1);form.elements.email.reportValidity();return}
- if(!form.reportValidity())return
+ if(!validateLink()||!form.reportValidity())return
  const submit=form.querySelector('[type=submit]'),status=form.querySelector('[role=status]')
  const body=JSON.stringify(requestData(form))
  sending=true
