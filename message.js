@@ -15,7 +15,7 @@
   <h2 id="quick-title">Message us</h2>
   <div class="fields">
    <label>Your message<textarea autofocus name="note" required rows="3" maxlength="700" placeholder="Ask a question or paste a link"></textarea></label>
-   <label>Your email or Telegram username<input name="contact" required autocapitalize="none" spellcheck="false" maxlength="254" placeholder="you@company.com or @username"></label>
+   <label>Your email or Telegram username<input name="contact" required autocapitalize="none" spellcheck="false" maxlength="254" placeholder="you@company.com or username"></label>
    <p>We’ll reply by email or Telegram. Please don’t send passwords or payment details.</p>
    <button class="btn primary" type="submit">Send message</button>
   </div>
@@ -50,10 +50,11 @@
  form.onsubmit=async e=>{
   e.preventDefault()
   if(sending)return
-  const reply=contact.value.trim(),message=note.value.trim()
+  const value=contact.value.trim(),message=note.value.trim()
+  const reply=/^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(value)?'@'+value:value
   if(!message)note.setCustomValidity('Please write a message.')
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reply)&&!/^@[A-Za-z][A-Za-z0-9_]{3,31}$/.test(reply)){
-   contact.setCustomValidity('Enter an email address or a Telegram username starting with @.')
+   contact.setCustomValidity('Enter an email address or a Telegram username with or without @.')
   }
   if(!form.reportValidity())return
   const service=home?'home':document.body.classList.contains('activations')?(document.querySelector('.programs a[aria-current]')?.textContent.toLowerCase().includes('ambassador')?'ambassadors':'activations'):document.body.classList.contains('interviews')?'interviews':document.body.classList.contains('launch')?'launch':'clips'
