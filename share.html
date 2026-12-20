@@ -1,0 +1,44 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Ссылки и обложки</title>
+<link rel="icon" type="image/png" sizes="96x96" href="media/ath-icon.png">
+<style>
+@font-face{font-family:Manrope;src:url(media/Manrope.ttf);font-display:swap}
+*{box-sizing:border-box}body{background:#f5f6fa;margin:0;color:#151619;font:600 16px Manrope,Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:4vh 18px 40px}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.05em;margin:0 0 20px}
+label,small{font-size:14px}select,input,button,.download{font:inherit;border:0;border-radius:12px;background:white;padding:14px;width:100%;color:inherit;display:block;min-width:0;margin-top:7px}select{font-weight:800;text-overflow:ellipsis}
+.preview{background:white;border-radius:18px;display:block;margin:20px 0;overflow:hidden;color:inherit}
+img{display:block;width:100%}b,small{display:block;padding:0 18px 14px}small{padding:14px 18px 4px;color:#656877}
+a{text-decoration:none}button,.download{border-radius:40px;cursor:pointer;text-align:center;font-weight:800}button{background:#345df6;color:white}section{display:flex;gap:8px;margin-top:8px}
+p{font-size:14px;color:#565b66}#address{font-size:14px}#notice{color:#924615}#status{color:#2549c4}
+</style></head><body><main>
+<h1>Ссылки и обложки</h1>
+<label>Страница или ролик<select id="picker"></select></label>
+<a class="preview" target="_blank" rel="noopener"><img alt="" width="1200" height="630" style="height:auto"><small></small><b></b></a>
+<label>Метка рассылки, если нужна<input maxlength="80" id="campaign" placeholder="seoul-december"></label>
+<input readonly id="address" aria-label="Ссылка">
+<section><button disabled>Копировать ссылку</button><a class="download" download>Скачать JPG</a></section>
+<p id="status" role="status"></p><p id="notice"></p></main>
+<script type="module">
+const $=s=>document.querySelector(s)
+const {origin,list}=await (await fetch('/cards.json')).json()
+const picker=$('#picker'),address=$('#address'),status=$('#status')
+list.forEach((card,i)=>picker.add(new Option(card.title.split(' | ')[0],i)))
+if(new URL(origin).protocol!=='https:')$('#notice').textContent='Локальный просмотр. Для рассылки запустите сайт на публичном HTTPS-домене с настроенным SITE_URL.'
+function update(){
+ const card=list[picker.value],url=new URL(card.path,origin)
+ if($('#campaign').value.trim())url.searchParams.set('utm_campaign',$('#campaign').value.trim())
+ address.value=url.href
+ $('img').src=$('.download').href=card.img
+ $('.preview').href=url.href
+ $('small').textContent=url.host
+ $('b').textContent=card.title
+ status.textContent=''
+}
+picker.onchange=$('#campaign').oninput=update
+update()
+$('button').disabled=false
+$('button').onclick=async()=>{
+ try{await navigator.clipboard.writeText(address.value);status.textContent='Ссылка скопирована.'}
+ catch{address.select();status.textContent='Скопируйте выделенный адрес.'}
+}
+</script></body></html>

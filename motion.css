@@ -1,0 +1,13 @@
+@view-transition{navigation:auto}
+@keyframes page-out{to{opacity:0;transform:translateY(-8px)}}
+@keyframes page-in{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-old(root){animation:page-out .18s ease-in both}
+ ::view-transition-new(root){animation:page-in .34s .06s cubic-bezier(.2,.7,.25,1) both}
+ header{view-transition-name:studio-header}
+ ::view-transition-group(studio-header){animation-duration:.26s}
+ @supports not (view-transition-name:none){main{animation:page-in .32s ease-out both}}
+}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}

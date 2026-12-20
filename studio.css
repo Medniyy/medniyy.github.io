@@ -1,0 +1,80 @@
+@font-face{font-family:Manrope;src:url(media/Manrope.ttf);font-display:swap}
+*{box-sizing:border-box}
+:root{--blue:#304fff;--ink:#101012}
+body{margin:0;color:var(--ink);font:600 16px/1.45 Manrope,sans-serif;letter-spacing:-.025em}
+a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+main{min-height:100vh;min-height:100dvh;width:min(91%,1240px);margin:auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(26px,6vh,76px);padding:3vh 0}
+.intro{text-align:center}
+h1{display:flex;align-items:center;justify-content:center;gap:.2em;font-size:min(7.65vw,10.6vh,110px);line-height:1.08;letter-spacing:-.08em;font-weight:800}
+h1 img{width:1.05em;height:1.05em}
+h1 span,b{color:var(--blue)}
+p,.activation{color:#54555e}
+.intro p{margin:1.7vh auto 0;font-size:clamp(15px,1.45vw,20px);text-wrap:balance}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.8vw,32px)}
+nav a{display:grid;grid-template-columns:1fr;align-content:start}
+.film{grid-column:1/-1;border-radius:18px;overflow:hidden;background:#eee;margin-bottom:16px}
+video{display:block;width:100%;aspect-ratio:810/480;object-fit:cover;transition:transform .5s}
+nav a:hover video{transform:scale(1.035)}
+h2{font-size:clamp(22px,2.4vw,35px);letter-spacing:-.06em;line-height:1.15}
+nav p{margin-top:7px;font-size:clamp(14px,1.1vw,16px);text-wrap:pretty}
+nav a:hover,nav a:focus-visible{color:var(--blue)}
+
+
+
+
+
+
+@media(orientation:landscape) and (max-height:680px){
+ main{width:min(92%,155vh);gap:4vh;padding:2vh 0}
+ h1{font-size:10vh}
+ .intro p{font-size:clamp(12px,3vh,16px)}
+ nav{gap:2vw}
+ .film{margin-bottom:2vh;border-radius:12px}
+ video{max-height:27vh}
+ h2,nav a>span{font-size:clamp(15px,4.2vh,24px)}
+ nav p{font-size:clamp(11px,2.6vh,14px);margin-top:3px}
+
+
+
+}
+@media(orientation:portrait) and (min-width:761px) and (max-width:1050px){
+ nav{grid-template-columns:repeat(2,1fr)}
+ video{max-height:18vh}
+ main{gap:4vh}
+}
+@media(orientation:landscape) and (max-height:500px){
+ main{width:94%}
+ nav{gap:1.55vw}
+ h2,nav a>span{font-size:clamp(14px,2.5vw,22px)}
+ nav a{column-gap:1px}
+}
+@media(prefers-reduced-motion:reduce){nav a:hover video{transform:none}}
+
+
+@media(max-width:760px){.intro p{display:none}}
+@media(max-width:760px) and (orientation:portrait){
+ main{width:100%;height:100dvh;min-height:0;display:grid;grid-template-rows:1fr min(79dvh,810px) 4dvh;gap:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);text-align:center}
+ .intro{align-self:center}
+ h1{font-size:min(12.7vw,6.5dvh,60px)}
+ nav{position:relative;display:flex;flex-direction:column;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior-y:contain;gap:0;width:min(86vw,490px);min-height:0;margin:0 auto;mask-image:linear-gradient(black 76%,transparent)}
+ nav::-webkit-scrollbar{display:none}
+ nav a{flex:none;min-height:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:clamp(10px,2dvh,20px);padding:2.8dvh 0 3dvh;outline-offset:-3px}
+ nav a:last-child{min-height:100%}
+ nav a:hover video{transform:none}
+ .description{display:contents}
+ h2{order:-1;font-size:clamp(28px,min(9.6vw,5dvh),44px);letter-spacing:-.06em;color:var(--ink);transition:opacity .25s,transform .3s}
+ .film{margin:0;width:100%;min-height:0;flex:0 0 auto;height:min(38dvh,76vw,395px);border-radius:22px;transition:opacity .3s,transform .3s}
+ .film video{height:100%;width:100%;aspect-ratio:auto}
+ nav a[href^="launch.html"] .film{height:auto;aspect-ratio:810/480;width:min(100%,60dvh)}
+ nav a[href^="launch.html"] video{object-fit:contain}
+ nav p{font-size:clamp(14px,2.1dvh,18px);max-width:26ch;margin:0;text-wrap:balance}
+ nav a:not(.active) h2{opacity:.75;transform:scale(.82)}
+ nav a:not(.active) .film{opacity:.68;transform:scale(.94);transform-origin:top}
+
+}
+@media(max-width:760px) and (orientation:portrait) and (prefers-reduced-motion:no-preference){
+ nav:not(.explored) a:nth-child(-n+2){animation:lift 2.3s .7s ease-in-out 2}
+ @keyframes lift{0%,15%,80%,100%{translate:0}45%,52%{translate:0 -2.5dvh}}
+}
+@media(prefers-reduced-motion:reduce){nav h2,.film{transition:none}}
