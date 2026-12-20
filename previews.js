@@ -2,6 +2,20 @@
 window.athPreviews=(()=>{
 
  const small=matchMedia('(max-width:760px), (pointer:coarse)').matches
+ // Touch devices keep one media timeline. Replacing a playing element can
+ // briefly show its poster or rewind the frame as Safari attaches the layer.
+ const stable=small||navigator.maxTouchPoints>0
+ function chooseSource(v,state){
+  let src=v.getAttribute('src')
+  if(!stable||state.chosen)return
+  state.chosen=true
+  const light=src.replace(/^media\/(?!loop-)/,'media/loop-')
+  const net=navigator.connection
+  const high=!net?.saveData&&!/2g|3g/.test(net?.effectiveType)&&!/^media\/loop-(tile-|split|mobile-clips|home-clips)/.test(light)
+  v.dataset.preview=light
+  const chosen=high?light.replace('media/loop-','media/hq-'):light
+  if(src!==chosen)v.src=chosen
+ }
  const states=new WeakMap()
  const queue=new Set()
  let busy=false
@@ -98,8 +112,10 @@ window.athPreviews=(()=>{
   v.playsInline=true
   v.setAttribute('webkit-playsinline','')
   v.autoplay=true
-  if(!state.timer&&!state.img)state.timer=setTimeout(()=>fallback(v,state),small?3200:1200)
-  try{v.play()?.catch(()=>fallback(v,state))}catch{fallback(v,state)}
+  if(!stable&&!state.timer&&!state.img)state.timer=setTimeout(()=>fallback(v,state),small?3200:1200)
+  try{v.play()?.catch(e=>{
+   if(e.name!=='AbortError'&&!v.error)fallback(v,state)
+  })}catch{fallback(v,state)}
  }
  function set(v,on){
   let state=states.get(v)
@@ -110,19 +126,35 @@ window.athPreviews=(()=>{
    v.addEventListener('timeupdate',()=>{
     if(!state.img?.isConnected&&state.active&&!v.paused&&!v.seeking&&v.readyState>=2&&Math.abs(v.currentTime-state.position)>.04)clear(state)
     state.position=v.currentTime
-    if(!v.dataset.quality&&performance.now()>2300&&document.readyState==='complete')enqueue(v)
+    if(!stable&&!v.dataset.quality&&performance.now()>2300&&document.readyState==='complete')enqueue(v)
    })
    v.addEventListener('pause',()=>{
     if(!state.active||document.hidden)return
+    if(stable){
+     // A scroll-induced pause is not an autoplay failure.
+     if(!state.resumePending){
+      state.resumePending=true
+      setTimeout(()=>{
+       state.resumePending=false
+       if(state.active&&!document.hidden&&v.paused&&!state.img)attempt(v,state)
+      },240)
+     }
+     return
+    }
     // WebKit can pause on reparenting. Let the player resume before showing WebP.
     if(v.dataset.quality&&!state.retried){
      state.retried=true
      requestAnimationFrame(()=>{if(v.paused&&state.active)attempt(v,state)})
     }else if(v.paused)fallback(v,state)
    })
-   v.addEventListener('error',()=>fallback(v,state))
+   v.addEventListener('error',()=>{
+    if(stable&&v.getAttribute('src').startsWith('media/hq-')){
+     v.src=v.dataset.preview
+     attempt(v,state)
+    }else fallback(v,state)
+   })
    v.addEventListener('waiting',()=>{
-    if(state.active&&!state.timer&&!state.img)state.timer=setTimeout(()=>fallback(v,state),small?3200:1200)
+    if(!stable&&state.active&&!state.timer&&!state.img)state.timer=setTimeout(()=>fallback(v,state),small?3200:1200)
    })
   }
   if(!on||document.hidden){
@@ -132,8 +164,9 @@ window.athPreviews=(()=>{
    v.pause()
    return
   }
+  chooseSource(v,state)
   const src=v.getAttribute('src')
-  if(!v.dataset.quality&&(small||/^media\/(clip[123]|source2)\.mp4$/.test(src))&&!src.startsWith('media/loop-'))v.src=src.replace('media/','media/loop-')
+  if(!stable&&!v.dataset.quality&&(/^media\/(clip[123]|source2)\.mp4$/.test(src))&&!src.startsWith('media/loop-'))v.src=src.replace('media/','media/loop-')
   if(state.active&&state.src===v.src)return
   clear(state)
   state.active=true

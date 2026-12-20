@@ -37,7 +37,7 @@ p{color:#57595f;line-height:1.55}
 .video video,.flash{position:absolute;inset:0}
 .before .video{aspect-ratio:16/9}
 .after .video{aspect-ratio:9/16}
-.video:hover>img:first-child,.video:hover video{transform:scale(1.045)}
+@media(hover:hover) and (pointer:fine){.video:hover>img:first-child,.video:hover video{transform:scale(1.045)}}
 .video i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-content:center;background:#ffffffed;border-radius:100%;width:58px;height:58px;box-shadow:0 3px 18px #0002;transition:.25s}
 .video i:after{content:'';border-left:14px solid #101012;border-block:9px solid transparent;margin-left:4px}
 .after i{width:42px;height:42px}
@@ -45,7 +45,7 @@ p{color:#57595f;line-height:1.55}
 .before .video i,article .video i{left:15px;top:auto;bottom:15px;transform:none;width:48px;height:48px}
 article .video video{position:static}
 article .video:not(.portrait){aspect-ratio:2}
-.video:hover i{background:white;scale:1.06;transform-origin:0 0}
+@media(hover:hover) and (pointer:fine){.video:hover i{background:white;scale:1.06;transform-origin:0 0}}
 small{position:absolute;right:10px;bottom:10px;background:#000a;color:white;padding:3px 6px;border-radius:6px;font-size:11px;font-variant-numeric:tabular-nums}
 .arrow{width:74%;margin:auto;color:var(--blue);transform:translateY(15px)}
 .flash{opacity:0}
@@ -436,17 +436,44 @@ footer .request:hover{color:var(--blue)}
 #contact .confirmation a{text-decoration:none;margin-top:4px}
 #contact .confirmation button{width:100%;margin-top:10px;min-height:44px;font-size:15px}
 
-@media(max-width:760px){
- .demo.scrub .after .row>div{
-  --amount:clamp(0,calc(var(--progress)*1.44 - var(--n)*.22),1);
-  animation:none;
-  opacity:var(--amount);
-  transform:translateY(calc((1 - var(--amount))*35%))
+@media(max-width:760px),(pointer:coarse){
+ .video video,.video:hover video,.video:hover>img:first-child{transform:none;transition:none}
+ .postgrid a:hover{transform:none}
+ .clip-scroll .demo .after .row>div,.demo.scrub .after .row>div{
+  animation:none;transform:none;opacity:var(--shown,0)
  }
- .demo.scrub .arrow path{animation:none}
-}
-
-@media(max-width:760px){
- .demo.scrub .after .row::after{opacity:var(--progress)}
- .demo.scrub .after .row:focus-within>div{opacity:1;transform:none}
+ .demo.scrub .after .row>div:focus-within{opacity:1;transform:none}
+ .demo.scrub .arrow path{animation:none;stroke-dasharray:220;stroke-dashoffset:calc(220 - 220 * var(--arrow,0))}
+ .clip-scroll .demo .after .row::after{opacity:var(--progress,0)}
+ .demo.scrub ~ section{opacity:var(--seen,1)}
+ .demo.scrub ~ section:focus-within{opacity:1}
+ @media(prefers-reduced-motion:no-preference){
+  .demo.scrub .after .row>div:not(:focus-within){transform:translateY(calc(28px - 28px * var(--shown,0)))}
+ }
+ html:has(#contact[open]),body:has(#contact[open]){overflow:hidden;overscroll-behavior:none;scroll-behavior:auto}
+ #contact{
+  --pad:max(10px,env(safe-area-inset-top));
+  position:fixed;inset:auto 0 auto 0;top:calc(var(--visible-top,0px) + var(--pad));
+  margin:0 auto;max-height:none;height:auto;overflow:visible
+ }
+ #contact form{
+  max-height:calc(var(--visible-height,100svh) - var(--pad) - max(12px,env(safe-area-inset-bottom)));
+  padding:20px;overflow-y:auto;overflow-anchor:none
+ }
+ #contact form:has(.entry-step:not([hidden])){display:flex;flex-direction:column;overflow:hidden}
+ #contact .step-head,#contact .step-track{flex:none}
+ #contact .step-track{margin:13px 0 18px}
+ #contact .entry-step{display:flex;flex-direction:column;min-height:0}
+ #contact .step-fields{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 3px;margin:0 -3px}
+ #contact .step-fields label{margin:14px 0 4px}
+ #contact .entry-step .btn{flex:none;margin-top:12px;height:48px;transition:none}
+ #contact.short-view form{padding:16px}
+ #contact.short-view .step-track{margin:10px 0 12px}
+ #contact.short-view .close{top:6px}
+ #contact.short-view h2{font-size:23px}
+ #contact.short-view .step-fields p:not([role]){display:none}
+ #contact.short-view .step-fields label{margin:9px 0 3px}
+ #contact.short-view .entry-step .btn{height:44px;margin-top:8px}
+ #contact.short-view input:not([type=radio]),#contact.short-view textarea{margin-top:3px;padding:9px 12px}
+ #contact.short-view textarea{height:62px}
 }

@@ -163,18 +163,39 @@ function previews(){
  }
 }
 const demo=document.querySelector('.demo')
-if(demo && !reduced){
- const touchLayout=matchMedia('(max-width:760px)')
+if(demo){
+ const touchLayout=matchMedia('(max-width:760px), (pointer:coarse)')
  const row=demo.querySelector('.after .row')
+ const clips=[...row.children]
+ const sections=all('main > section:not(.hero):not(.demo)')
  let frame=0
+ const clamp=x=>Math.max(0,Math.min(1,x))
+ const ease=x=>{const p=clamp(x);return p*p*(3-2*p)}
  function revealOnScroll(){
   frame=0
-  if(!touchLayout.matches){demo.classList.remove('scrub');return}
+  if(!touchLayout.matches){
+   demo.classList.remove('scrub')
+   for(const tile of clips)tile.style.pointerEvents=''
+   return
+  }
   demo.classList.add('scrub')
-  const rect=row.getBoundingClientRect()
-  const start=Math.max(0,scrollY+rect.top-innerHeight*.95)
-  const progress=(scrollY-start)/Math.min(innerHeight*.29,rect.height*.85)
-  demo.style.setProperty('--progress',Math.min(1,Math.max(0,progress*1.02)).toFixed(3))
+  const height=document.documentElement.clientHeight
+  const y=Math.max(0,window.scrollY)
+  const top=row.getBoundingClientRect().top+window.scrollY
+  const start=Math.max(0,top-height*.91)
+  const distance=Math.min(410,Math.max(240,height*.43))
+  const progress=clamp((y-start)/distance)
+  demo.style.setProperty('--progress',progress.toFixed(3))
+  demo.style.setProperty('--arrow',ease((y-start+100)/130).toFixed(3))
+  clips.forEach((tile,i)=>{
+   const amount=ease((progress-i*.31)/.38)
+   tile.style.setProperty('--shown',amount.toFixed(3))
+   tile.style.pointerEvents=amount<.25?'none':''
+  })
+  for(const section of sections){
+   const amount=ease((height-section.getBoundingClientRect().top)/(height*.23))
+   section.style.setProperty('--seen',amount.toFixed(3))
+  }
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(revealOnScroll)}
  window.addEventListener('scroll',schedule,{passive:true})
@@ -295,7 +316,7 @@ document.addEventListener('click',e=>{
    return
   }
   configureRequest(!!target.closest('.custom'))
-  contact.showModal();previews()
+  openInquiry()
  }
  if((target.closest('.close')||target.matches('dialog'))&&!(sending&&target.closest('#contact')))target.closest('dialog').close()
 })
@@ -308,6 +329,36 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('focusin',e=>{if(services.open&&!services.contains(e.target))services.open=false})
 window.addEventListener('pageshow',e=>{if(e.persisted)services.open=false})
 const form=$('#contact form')
+// Keep the same top edge on every step. Safari's keyboard changes the
+// visual viewport without necessarily changing the layout viewport.
+const compactForm=matchMedia('(max-width:760px), (pointer:coarse)')
+const viewport=window.visualViewport
+function sizeInquiry(){
+ if(!compactForm.matches)return
+ const height=Math.floor(viewport?.height||innerHeight)
+ const offset=Math.max(0,Math.round(viewport?.offsetTop||0))
+ contact.style.setProperty('--visible-height',height+'px')
+ contact.style.setProperty('--visible-top',offset+'px')
+ contact.classList.toggle('short-view',height<450)
+ const field=document.activeElement
+ if(!contact.open||!field?.matches('input:not([type=radio]),textarea'))return
+ const region=field.closest('.step-fields')
+ if(!region)return
+ const bounds=region.getBoundingClientRect(),control=field.getBoundingClientRect()
+ if(control.bottom>bounds.bottom-4)region.scrollTop+=control.bottom-bounds.bottom+4
+ else if(control.top<bounds.top)region.scrollTop+=control.top-bounds.top
+}
+function sizeOpenInquiry(){if(contact.open)sizeInquiry()}
+viewport?.addEventListener('resize',sizeOpenInquiry)
+viewport?.addEventListener('scroll',sizeOpenInquiry)
+window.addEventListener('resize',sizeOpenInquiry)
+contact.addEventListener('focusin',()=>requestAnimationFrame(sizeOpenInquiry))
+function openInquiry(){
+ sizeInquiry()
+ contact.showModal()
+ sizeInquiry()
+ previews()
+}
 const monthly=activation&&ongoing
 const offers={
  clips:'We’ll suggest what to record, how many clips to make and what it’ll cost.',
@@ -354,6 +405,15 @@ function configureRequest(custom=false,eventBrief=false){
     <p role="status"></p>
    </div>`
  }
+ for(const next of form.querySelectorAll('[data-next]')){
+  const panel=next.parentElement
+  if(panel.querySelector('.step-fields'))continue
+  const fields=document.createElement('div')
+  fields.className='step-fields'
+  panel.classList.add('entry-step')
+  while(panel.firstChild!==next)fields.append(panel.firstChild)
+  panel.prepend(fields)
+ }
  goToStep(0)
 }
 function goToStep(n){
@@ -364,7 +424,13 @@ function goToStep(n){
  form.querySelector('.step-count').textContent='Step '+(n+1)+' of 4'
  form.querySelectorAll('.step-track i').forEach((el,i)=>el.classList.toggle('filled',i<=n))
  form.scrollTop=0
- if(contact.open)panels[n].querySelector(n===1?'input':'h2').focus({preventScroll:true})
+ const fields=panels[n].querySelector('.step-fields')
+ if(fields)fields.scrollTop=0
+ sizeInquiry()
+ if(contact.open){
+  panels[n].querySelector(n===1||n===2?'input':'h2').focus({preventScroll:true})
+  requestAnimationFrame(sizeOpenInquiry)
+ }
 }
 function projectLink(input){
  const raw=input?.trim()
@@ -425,8 +491,7 @@ form.addEventListener('change',e=>{
 contact.addEventListener('cancel',e=>{if(sending)e.preventDefault()})
 if(location.hash==='#request' && location.protocol!=='file:'){
  configureRequest(false,launch && new URLSearchParams(location.search).get('project')==='activation')
- contact.showModal()
- previews()
+ openInquiry()
  contact.addEventListener('close',()=>history.replaceState(null,'',location.pathname+location.search),{once:true})
 }
 // Offer help once, after a quiet stretch on a visible page.

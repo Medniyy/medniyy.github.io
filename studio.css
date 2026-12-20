@@ -73,8 +73,9 @@ nav a:hover,nav a:focus-visible{color:var(--blue)}
  nav a{--focus:0}
  nav a:first-child{--focus:1}
  nav a h2{opacity:calc(.78 + .22 * var(--focus))}
- nav a .film{opacity:calc(.72 + .28 * var(--focus))}
- nav a h2,nav a .film{transition:opacity .16s ease-out}
+ nav a .film{opacity:1}
+ nav a h2{transition:opacity .16s ease-out}
+ nav a .film video{transition:none;transform:none}
 
 }
 
