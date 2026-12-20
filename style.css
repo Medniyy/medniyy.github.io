@@ -386,7 +386,7 @@ footer a:first-child{font-weight:800;letter-spacing:-.05em}
 }
 
 @media(max-width:760px){
- .demo .after .row{gap:0}
+ .demo .after .row{gap:0;position:relative;isolation:isolate;overflow:hidden;border-radius:20px}
  .demo .after .row>div{width:33.333333%}
  .demo .after .video{border-radius:0;box-shadow:none}
 }

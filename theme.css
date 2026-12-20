@@ -90,3 +90,15 @@ html[data-theme=dark]{
 }
 @media(min-resolution:2dppx){.home .film:after{padding:.5px}
  .home .film.reveal:after{padding:1px}}
+
+@media(max-width:760px){
+ .home .film::after,.demo .after .row::after{
+  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;
+  border:2px solid #12192d55;padding:0;background:none;-webkit-mask:none;mask:none
+ }
+ [data-theme=dark] :is(.home .film,.demo .after .row)::after{border-color:#e0e6ff70}
+ .home .short:nth-child(2)::after,.demo .after .row>div:nth-child(2) .video::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  border-inline:2px solid #222533aa;border-radius:0
+ }
+}

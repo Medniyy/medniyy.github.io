@@ -92,9 +92,7 @@ nav p{font-size:clamp(16px,1.26vw,19px);line-height:1.43;font-weight:500;letter-
 .home main{animation:none}
 
 @media(max-width:760px) and (orientation:portrait){
- nav a .film.reveal{border-radius:0}
- .home .film.reveal::after{content:none}
- .home nav a .film.reveal{box-shadow:none}
+ nav a .film.reveal{border-radius:20px}
  nav a:first-child{gap:2.6dvh;padding-block:3dvh 4dvh}
  nav p{font-size:clamp(16px,2.25dvh,20px)}
 }
