@@ -56,7 +56,7 @@ window.athPreviews=(()=>{
    return
   }
   const src=v.getAttribute('src')
-  if(small&&!src.startsWith('media/loop-'))v.src=src.replace('media/','media/loop-')
+  if((small||/^media\/(clip[123]|source2)\.mp4$/.test(src))&&!src.startsWith('media/loop-'))v.src=src.replace('media/','media/loop-')
   if(state.active&&state.src===v.src)return
   clear(state)
   state.active=true

@@ -384,3 +384,9 @@ footer a:first-child{font-weight:800;letter-spacing:-.05em}
  .interviews .tabs{grid-template-columns:repeat(2,1fr)}
  .featured .label button{font-size:14px;padding:8px}
 }
+
+@media(max-width:760px){
+ .demo .after .row{gap:0}
+ .demo .after .row>div{width:33.333333%}
+ .demo .after .video{border-radius:0;box-shadow:none}
+}

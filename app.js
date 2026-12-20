@@ -166,7 +166,6 @@ function refreshWork(){
  if(visible && activation)$('#work').classList.add('run')
  if(visible && $('.demo') && !$('.demo').classList.contains('run')){
    $('.demo').classList.add('run')
-   if(!athPreviews.small)all('.after video').forEach((v,i)=>{v.currentTime=[6,1.4,11][i]})
  }
  previews()
 }
@@ -239,9 +238,10 @@ if(launch||interviews){
 function showFilm(id){
  if(!player.open)player.showModal()
  previews()
+ video.defaultMuted=true
+ video.muted=true
  video.src='media/'+id+'.mp4'
  video.poster='media/'+id+'.jpg'
- video.muted=launch
  video.className=portrait(id)?'tall':''
  const n=Number(id.slice(-1))
  $('.switch').innerHTML=/^(source|clip)/.test(id)?['source','clip'].map((k,i)=>`<button data-id="${k+n}" aria-pressed="${k+n===id}">${i?'Final clip':'Original'}</button>`).join(''):''
