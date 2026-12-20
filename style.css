@@ -1,4 +1,5 @@
-@font-face{font-family:Manrope;src:url(media/manrope-web.woff);font-display:swap}*{box-sizing:border-box}
+@font-face{font-family:Manrope;src:url(media/manrope-600.woff);font-weight:100 649;font-display:swap}
+@font-face{font-family:Manrope;src:url(media/manrope-750.woff);font-weight:650 1000;font-display:swap}*{box-sizing:border-box}
 :root{--ink:#101012;--blue:#304fff;--line:#e3e4e8;scroll-behavior:smooth}
 body{margin:0 auto;width:min(90%,1240px);font:600 16px/1.5 Manrope,sans-serif;color:var(--ink);letter-spacing:-.025em}
 button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}

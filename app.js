@@ -173,7 +173,7 @@ function refreshWork(){
 const observer=new IntersectionObserver(([entry])=>{
  visible=entry.isIntersecting
  refreshWork()
-},{threshold:0})
+},{threshold:0,rootMargin:'240px 0px'})
 observer.observe($('#work'))
 if(activation){
  for(const button of all('[data-feature]'))button.onclick=()=>{

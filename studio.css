@@ -1,4 +1,5 @@
-@font-face{font-family:Manrope;src:url(media/manrope-web.woff);font-display:swap}
+@font-face{font-family:Manrope;src:url(media/manrope-600.woff);font-weight:100 649;font-display:swap}
+@font-face{font-family:Manrope;src:url(media/manrope-750.woff);font-weight:650 1000;font-display:swap}
 *{box-sizing:border-box}
 :root{--blue:#304fff;--ink:#101012}
 body{margin:0;color:var(--ink);font:600 16px/1.45 Manrope,sans-serif;letter-spacing:-.025em}
@@ -80,30 +81,33 @@ nav a:hover,nav a:focus-visible{color:var(--blue)}
 @media(prefers-reduced-motion:reduce){nav h2,.film{transition:none}}
 
 /* The source and the triptych share one uncropped 722:416 frame. */
-nav a .film.reveal{aspect-ratio:722/416;width:100%;height:auto;background:white;isolation:isolate}
+nav a .film.reveal{aspect-ratio:722/416;width:100%;height:auto;background:#18191d;isolation:isolate}
 .reveal video,.reveal .loop-preview,.original-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-.triptych{position:absolute;inset:0;background:var(--surface) url(media/split-poster.webp) center/contain no-repeat}
-.triptych:after,.triptych:before{content:"";position:absolute;z-index:1;top:0;bottom:0;width:1.55%;background:var(--surface);pointer-events:none}
-.triptych:before{left:32.32%}
-.triptych:after{right:32.32%}
-.original-shot{
- z-index:2;background:var(--surface);
- --strip:linear-gradient(to bottom,#000 0% 42%,transparent 58% 100%);
- mask-image:var(--strip),var(--strip),var(--strip);
- mask-repeat:no-repeat;mask-size:33.45% 250%;mask-position:0 0,50% 0,100% 0
-}
-.reveal.ready .original-shot{animation:develop 2.25s 1.55s cubic-bezier(.35,0,.25,1) both}
+.triptych{position:absolute;inset:0;background:#191a1e url(media/split-poster.webp) center/contain no-repeat}
+.triptych:after,.triptych:before{content:"";position:absolute;z-index:1;top:0;bottom:0;width:1.7%;background:#191a1e;pointer-events:none}
+.triptych:before{left:32.25%}
+.triptych:after{right:32.25%}
+.original-shot{background:#191a1e;object-fit:cover}
+.reveal.ready{--cycle:16s cubic-bezier(.55,0,.18,1) infinite}
+.reveal.ready .original-shot{animation:source-slide var(--cycle)}
+.reveal.ready .triptych{animation:clips-slide var(--cycle)}
 nav a:hover .reveal video{transform:none}
-@keyframes develop{
- 0%{mask-position:0 0,50% 0,100% 0}
- 22%{mask-position:0 43%,50% 0,100% 0}
- 42%{mask-position:0 83%,50% 34%,100% 0}
- 64%{mask-position:0 100%,50% 83%,100% 34%}
- 84%{mask-position:0 100%,50% 100%,100% 81%}
- 100%{mask-position:0 100%,50% 100%,100% 100%;visibility:hidden}
+@keyframes source-slide{
+ 0%,18%{transform:translate3d(0,0,0)}
+ 25%{transform:translate3d(0,100%,0);animation-timing-function:steps(1,end)}
+ 50%,93%{transform:translate3d(0,-100%,0)}
+ 100%{transform:translate3d(0,0,0)}
 }
-@supports not (mask-image:linear-gradient(black,transparent)){
- @keyframes develop{from{opacity:1}to{opacity:0;visibility:hidden}}
+@keyframes clips-slide{
+ 0%,18%{transform:translate3d(0,-99.65%,0)}
+ 25%,93%{transform:translate3d(0,0,0)}
+ 100%{transform:translate3d(0,99.65%,0)}
+}
+.reveal .triptych video{max-height:none;object-fit:cover}
+@media(prefers-reduced-motion:reduce){
+ .reveal.ready .original-shot{animation:fade-source .6s 2.9s both}
+ .reveal.ready .triptych{animation:none}
+ @keyframes fade-source{to{opacity:0}}
 }
 @media(max-width:760px) and (orientation:portrait){
  nav a .film.reveal{border-radius:14px}

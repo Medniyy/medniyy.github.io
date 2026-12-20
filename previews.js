@@ -11,12 +11,13 @@ window.athPreviews=(()=>{
  }
  function fallback(v,state){
   if(!state.active||state.img||document.hidden)return
+  if(!v.paused&&v.readyState>=3&&v.currentTime>0){clear(state);return}
   const img=document.createElement('img')
   img.className='loop-preview'
   img.alt=''
   img.setAttribute('aria-hidden','true')
   img.onerror=()=>img.remove()
-  img.onload=()=>{if(state.img===img&&state.active)v.after(img)}
+  img.onload=()=>{if(state.img===img&&state.active){v.after(img);v.autoplay=false;v.pause()}}
   state.img=img
   img.src=v.getAttribute('src').replace(/^media\/(?!loop-)/,'media/loop-').replace('.mp4','.webp')
  }
@@ -36,8 +37,9 @@ window.athPreviews=(()=>{
   if(!state){
    state={active:false}
    states.set(v,state)
+   v.addEventListener('playing',()=>{if(!state.img?.isConnected)clear(state)})
    v.addEventListener('timeupdate',()=>{
-    if(state.active&&!v.paused&&!v.seeking&&v.readyState>=2&&Math.abs(v.currentTime-state.position)>.04)clear(state)
+    if(!state.img?.isConnected&&state.active&&!v.paused&&!v.seeking&&v.readyState>=2&&Math.abs(v.currentTime-state.position)>.04)clear(state)
     state.position=v.currentTime
    })
    v.addEventListener('pause',()=>{if(state.active&&!document.hidden)fallback(v,state)})
@@ -67,7 +69,7 @@ window.athPreviews=(()=>{
    if(document.hidden)return
    for(const v of document.querySelectorAll('main video')){
     const state=states.get(v)
-    if(state?.active&&(v.paused||state.img))attempt(v,state)
+    if(state?.active&&v.paused&&!state.img?.isConnected)attempt(v,state)
    }
   }
   for(const type of ['touchend','pointerup','keydown'])document.addEventListener(type,retry,{passive:true})

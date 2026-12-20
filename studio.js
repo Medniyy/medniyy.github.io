@@ -7,7 +7,6 @@ const showClips=()=>introShot.parentElement.classList.add('ready')
 if(introShot.complete)showClips()
 else introShot.addEventListener('load',showClips,{once:true})
 introShot.addEventListener('error',()=>introShot.hidden=true,{once:true})
-introShot.addEventListener('animationend',()=>introShot.hidden=true)
 const campaign=new URLSearchParams(location.search).get('utm_campaign')?.slice(0,80)
 if(campaign)for(const link of cards){
  const url=new URL(link.href)
@@ -31,7 +30,7 @@ function update(){
   const selected=i===index
   card.classList.toggle('active',selected)
   const v=card.querySelector('video')
-  athPreviews.set(v,!mobile.matches||selected)
+  athPreviews.set(v,!mobile.matches||Math.abs(i-index)<=1)
  })
 }
 function sync(){
