@@ -2,6 +2,12 @@ const mobile=matchMedia('(max-width:760px) and (orientation:portrait)')
 const listen=(m,f)=>m.addEventListener?m.addEventListener('change',f):m.addListener(f)
 const rail=document.querySelector('nav')
 const cards=[...rail.querySelectorAll('a')]
+const introShot=document.querySelector('.original-shot')
+const showClips=()=>introShot.parentElement.classList.add('ready')
+if(introShot.complete)showClips()
+else introShot.addEventListener('load',showClips,{once:true})
+introShot.addEventListener('error',()=>introShot.hidden=true,{once:true})
+introShot.addEventListener('animationend',()=>introShot.hidden=true)
 const campaign=new URLSearchParams(location.search).get('utm_campaign')?.slice(0,80)
 if(campaign)for(const link of cards){
  const url=new URL(link.href)

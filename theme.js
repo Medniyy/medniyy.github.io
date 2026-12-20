@@ -10,7 +10,7 @@
  function apply(theme){
   const dark=theme!=='light'
   root.dataset.theme=dark?'dark':'light'
-  meta.content=dark?'#101421':'#ffffff'
+  meta.content=dark?'#141518':'#ffffff'
   button.title=ru?(dark?'Светлая тема':'Тёмная тема'):(dark?'Switch to light mode':'Switch to dark mode')
   button.setAttribute('aria-label',button.title)
  }

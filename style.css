@@ -49,10 +49,10 @@ small{position:absolute;right:10px;bottom:10px;background:#000a;color:white;padd
 .arrow{width:74%;margin:auto;color:var(--blue);transform:translateY(15px)}
 .flash{opacity:0}
 .run .arrow path{stroke-dasharray:220;animation:draw .8s .35s backwards}
-.run .row>div{animation:deal .8s cubic-bezier(.19,.9,.24,1) calc(.78s + var(--n)*.22s) backwards}
+.run .row>div{animation:deal 1.05s cubic-bezier(.2,.75,.3,1) calc(.68s + var(--n)*.23s) backwards}
 .run .flash{animation:flip 1.42s calc(.78s + var(--n)*.22s) both}
 @keyframes draw{from{stroke-dashoffset:220}}
-@keyframes deal{from{opacity:0;transform:translateX(calc(-180% - var(--n)*105%)) rotate(-14deg) scale(.45)}}
+@keyframes deal{from{opacity:0;transform:translateY(24px)}}
 @keyframes flip{0%,80%{opacity:1}100%{opacity:0}}
 
 .plan{margin:0 auto 75px;max-width:650px;background:#f6f7fa;padding:0 24px;border-radius:16px}
@@ -110,7 +110,7 @@ em{display:block}
 .label{margin-bottom:9px;font-size:13px}
 .video{border-radius:12px}
 .after{width:100%}.after i{width:32px;height:32px}.video small{font-size:10px;bottom:6px;right:6px}
-@keyframes deal{from{opacity:0;transform:translate(calc((1 - var(--n))*100%),-95%) rotate(8deg) scale(.45)}}
+@keyframes deal{from{opacity:0;transform:translateY(24px)}}
 .split{display:block}.split,.end{padding:42px 0}.split>div+ul,#faq h2{margin-top:22px}
 .end{flex-wrap:wrap;gap:22px}
 footer{font-size:11px}.plan{padding:0 14px;font-size:13px;margin-bottom:45px}

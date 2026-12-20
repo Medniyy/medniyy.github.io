@@ -74,26 +74,36 @@ nav a:hover,nav a:focus-visible{color:var(--blue)}
 
 }
 @media(max-width:760px) and (orientation:portrait){
- nav:not(.explored) a:nth-child(-n+2){animation:lift 2.3s .7s ease-in-out 2}
- @keyframes lift{0%,15%,80%,100%{transform:translateY(0)}45%,52%{transform:translateY(-2.5dvh)}}
+ nav:not(.explored) a:nth-child(2){animation:lift 2.5s 3.6s ease-in-out 1}
+ @keyframes lift{0%,15%,80%,100%{transform:translateY(0)}45%,52%{transform:translateY(-1.3dvh)}}
 }
 @media(prefers-reduced-motion:reduce){nav h2,.film{transition:none}}
 
 /* The source and the triptych share one uncropped 722:416 frame. */
 nav a .film.reveal{aspect-ratio:722/416;width:100%;height:auto;background:white;isolation:isolate}
 .reveal video,.reveal .loop-preview,.original-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-.triptych{position:absolute;inset:0;background:white url(media/split-poster.webp) center/contain no-repeat;animation:open-clips 5.5s cubic-bezier(.25,.75,.2,1) infinite}
-.original-shot{z-index:1;background:white;animation:fold-shot 5.5s cubic-bezier(.4,0,.2,1) infinite}
-nav a:hover .reveal video{transform:none}
-@keyframes fold-shot{
- 0%,18%,100%{opacity:1;clip-path:inset(0 round 12px)}
- 26%{opacity:1;clip-path:inset(0 34% round 12px)}
- 30%,89%{opacity:0;clip-path:inset(0 34% round 12px)}
- 93%{opacity:1;clip-path:inset(0 34% round 12px)}
+.triptych{position:absolute;inset:0;background:var(--surface) url(media/split-poster.webp) center/contain no-repeat}
+.triptych:after,.triptych:before{content:"";position:absolute;z-index:1;top:0;bottom:0;width:1.55%;background:var(--surface);pointer-events:none}
+.triptych:before{left:32.32%}
+.triptych:after{right:32.32%}
+.original-shot{
+ z-index:2;background:var(--surface);
+ --strip:linear-gradient(to bottom,#000 0% 42%,transparent 58% 100%);
+ mask-image:var(--strip),var(--strip),var(--strip);
+ mask-repeat:no-repeat;mask-size:33.45% 250%;mask-position:0 0,50% 0,100% 0
 }
-@keyframes open-clips{
- 0%,26%,95%,100%{clip-path:inset(0 34% round 12px)}
- 36%,86%{clip-path:inset(0 round 12px)}
+.reveal.ready .original-shot{animation:develop 2.25s 1.55s cubic-bezier(.35,0,.25,1) both}
+nav a:hover .reveal video{transform:none}
+@keyframes develop{
+ 0%{mask-position:0 0,50% 0,100% 0}
+ 22%{mask-position:0 43%,50% 0,100% 0}
+ 42%{mask-position:0 83%,50% 34%,100% 0}
+ 64%{mask-position:0 100%,50% 83%,100% 34%}
+ 84%{mask-position:0 100%,50% 100%,100% 81%}
+ 100%{mask-position:0 100%,50% 100%,100% 100%;visibility:hidden}
+}
+@supports not (mask-image:linear-gradient(black,transparent)){
+ @keyframes develop{from{opacity:1}to{opacity:0;visibility:hidden}}
 }
 @media(max-width:760px) and (orientation:portrait){
  nav a .film.reveal{border-radius:14px}
