@@ -28,7 +28,7 @@ const pages = {
   title:'Show why it <em>matters.</em>',
   intro:'We turn complex products into short films that show customers exactly how you solve their problem.',
   cta:'Discuss a project',
-  choices:['Product video','Campaign','Music video','Something else'],
+  choices:['Product video','Launch video','Music video','Something else'],
   steps:[
     ['Share the product','Send a link or walk us through a demo. Tell us who needs to see it.'],
     ['Choose a direction','We pitch a concept, script and visual references for your brand.'],

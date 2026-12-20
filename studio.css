@@ -1,4 +1,4 @@
-@font-face{font-family:Manrope;src:url(media/manrope-600.woff);font-weight:100 649;font-display:swap}
+@font-face{font-family:Manrope;src:url(media/manrope-600.woff);font-weight:550 649;font-display:swap}
 @font-face{font-family:Manrope;src:url(media/manrope-750.woff);font-weight:650 1000;font-display:swap}
 *{box-sizing:border-box}
 :root{--blue:#304fff;--ink:#101012}
@@ -15,7 +15,7 @@ p,.activation{color:#54555e}
 nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.8vw,32px)}
 nav a{display:grid;grid-template-columns:1fr;align-content:start}
 .film{position:relative;grid-column:1/-1;border-radius:18px;overflow:hidden;background:#eee;margin-bottom:16px}
-video{display:block;width:100%;aspect-ratio:810/480;object-fit:cover;transition:transform .5s}
+video{display:block;width:100%;aspect-ratio:722/416;object-fit:cover;transition:transform .5s}
 nav a:hover video{transform:scale(1.035)}
 h2{font-size:clamp(22px,2.4vw,35px);letter-spacing:-.06em;line-height:1.15}
 nav p{margin-top:7px;font-size:clamp(14px,1.1vw,16px);text-wrap:pretty}
@@ -74,10 +74,7 @@ nav a:hover,nav a:focus-visible{color:var(--blue)}
  nav a:not(.active) .film{opacity:.68;transform:scale(.94);transform-origin:top}
 
 }
-@media(max-width:760px) and (orientation:portrait){
- 
- @keyframes lift{0%,15%,80%,100%{transform:translateY(0)}45%,52%{transform:translateY(-1.3dvh)}}
-}
+
 @media(prefers-reduced-motion:reduce){nav h2,.film{transition:none}}
 
 
@@ -88,7 +85,11 @@ nav a:hover .reveal video{transform:none}
 .short{position:relative;overflow:hidden;flex:1;min-width:0;background:#191a1e}
 .short:nth-child(2){--from:102%;--wait:.16s}
 .short:last-child{--wait:.32s}
-nav p{font-size:clamp(16px,1.22vw,18px);line-height:1.45}
+nav p{font-size:clamp(16px,1.26vw,19px);line-height:1.43;font-weight:500;letter-spacing:-.012em;text-wrap:balance}
+.intro p{font-size:clamp(19px,1.7vw,26px);font-weight:600;line-height:1.3;letter-spacing:-.035em}
+@font-face{font-family:Manrope;src:url(media/manrope-500.woff);font-weight:100 549;font-display:swap}
+@view-transition{navigation:none}
+.home main{animation:none}
 
 @media(max-width:760px) and (orientation:portrait){
  nav a .film.reveal{border-radius:0}
@@ -98,67 +99,11 @@ nav p{font-size:clamp(16px,1.22vw,18px);line-height:1.45}
  nav p{font-size:clamp(16px,2.25dvh,20px)}
 }
 
-.opening{display:none}
+
 @media(prefers-reduced-motion:no-preference){
- .home{--copy-at:2.56s;--start:calc(var(--copy-at) + 3.25s);--ease:cubic-bezier(.22,.7,.18,1)}
- .home.direct{--start:0s}
- .home:not(.direct) .opening{
-  position:fixed;inset:0;display:grid;place-items:center;z-index:10;text-align:center;
-  animation:curtain .8s calc(var(--copy-at) + 2.34s) ease-in-out forwards
- }
- .signature,.statement{grid-area:1/1;line-height:1.04;letter-spacing:-.067em}
- .signature{font-size:min(16vw,26vh,230px);animation:signature calc(var(--copy-at) + .2s) ease-in-out both}
- .statement{word-spacing:.04em;font-size:min(8.35vw,18vh,154px)}
- .signature i,.statement span:nth-last-child(-n+2){
-  font-family:Georgia,"Times New Roman",serif;font-weight:400;font-style:italic;letter-spacing:-.055em;
-  color:var(--blue);text-shadow:0 0 .45em #95adff35
- }
- [data-theme=dark] :is(.signature i,.statement span:nth-last-child(-n+2)){color:#e3eaff}
- .statement span{display:inline-block;animation:word-in .77s calc(var(--copy-at) + var(--i,0)*.088s) var(--ease) both}
- .statement span:nth-of-type(2){--i:1}
- .statement span:nth-of-type(3){--i:2}
- .statement span:nth-of-type(4){--i:3}
- .statement span:nth-of-type(5){--i:4}
- .statement span:nth-of-type(6){--i:5}
- .statement span:nth-of-type(7){--i:6}
- .statement span:nth-of-type(8){--i:7}
- .narrow{display:none}
- .home:not(.direct) .intro{animation:service-in 1.24s calc(var(--start) - .34s) var(--ease) backwards}
- nav a{animation:service-in 1.3s calc(var(--start) + var(--order,0)*.22s) var(--ease) backwards}
- nav a:nth-child(2){--order:1}
- nav a:nth-child(3){--order:2}
- nav a:nth-child(4){--order:3}
- .short{animation:land 8s calc(var(--start) + 1s + var(--wait,0s)) cubic-bezier(.42,0,.2,1) infinite both}
- @keyframes signature{
-  from{opacity:0;transform:scale(.985);filter:blur(6px)}
-  26%,75%{opacity:1;transform:scale(1);filter:blur(0)}
-  to{opacity:0;transform:scale(1);filter:blur(5px)}
- }
- @keyframes word-in{from{opacity:0;transform:translateY(.23em);filter:blur(5px)}}
- @keyframes curtain{to{opacity:0;visibility:hidden;filter:blur(5px)}}
- @keyframes service-in{from{opacity:0;transform:translateY(20px);filter:blur(9px)}
-  70%{filter:blur(0)}
-  to{opacity:1;transform:translateY(0);filter:blur(0)}}
+ .short{animation:land 8s calc(1s + var(--wait,0s)) cubic-bezier(.42,0,.2,1) infinite both}
  @keyframes land{
   0%,87%,100%{transform:translate3d(0,var(--from,-102%),0)}
   9%,78%{transform:translate3d(0,0,0)}
- }
- @media(orientation:portrait){
-  .home{--copy-at:2.88s}
-  .home:not(.direct) .opening{padding-bottom:12svh}
-  .signature,.statement{white-space:nowrap;letter-spacing:-.05em}
-  .signature{font-size:min(15.2vw,108px);font-weight:750;word-spacing:.03em}
-  .statement{font-size:min(10.2vw,74px);line-height:1.18;word-spacing:.025em}
-  .signature i,.statement span:nth-last-child(-n+2){font:inherit;letter-spacing:inherit;text-shadow:none}
-  .statement span{animation-name:phrase-in}
-  .statement span:nth-of-type(-n+3){--i:0}
-  .statement span:nth-of-type(n+4):nth-of-type(-n+6){--i:3}
-  .statement span:nth-of-type(n+7){--i:6}
-  @keyframes phrase-in{from{opacity:0;filter:blur(4px)}}
-  .wide{display:none}
-  .narrow{display:block}
- }
- @media(max-width:760px) and (orientation:portrait){
-  nav:not(.explored) a:nth-child(2){animation:service-in 1.3s calc(var(--start) + .22s) var(--ease) backwards,lift 2.5s calc(var(--start) + 2.8s) ease-in-out 1}
  }
 }

@@ -79,7 +79,7 @@ html[data-theme=dark]{
 }
 [data-theme=dark] .home h1 span{font-size:1.11em;padding-right:.08em}
 [data-theme=dark] .home h2{font-weight:600;letter-spacing:-.045em}
-[data-theme=dark] .home .intro p{font-weight:500}
+[data-theme=dark] .home .intro p{color:var(--ink)}
 [data-theme=dark] .theme-toggle{background:#ffffff0c;border-color:#ffffff38;color:#fff}
 [data-theme=dark] .home .film{box-shadow:0 10px 30px #0003}
 .home .film:after{
