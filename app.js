@@ -162,6 +162,27 @@ function previews(){
   athPreviews.set(v,visible&&!player.open&&!contact.open&&!v.closest('[hidden]'))
  }
 }
+const demo=document.querySelector('.demo')
+if(demo && !reduced){
+ const touchLayout=matchMedia('(max-width:760px)')
+ const row=demo.querySelector('.after .row')
+ let frame=0
+ function revealOnScroll(){
+  frame=0
+  if(!touchLayout.matches){demo.classList.remove('scrub');return}
+  demo.classList.add('scrub')
+  const rect=row.getBoundingClientRect()
+  const start=Math.max(0,scrollY+rect.top-innerHeight*.95)
+  const progress=(scrollY-start)/Math.min(innerHeight*.29,rect.height*.85)
+  demo.style.setProperty('--progress',Math.min(1,Math.max(0,progress*1.02)).toFixed(3))
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(revealOnScroll)}
+ window.addEventListener('scroll',schedule,{passive:true})
+ window.addEventListener('resize',schedule)
+ window.addEventListener('pageshow',schedule)
+ document.fonts.ready.then(schedule)
+ revealOnScroll()
+}
 function refreshWork(){
  if(visible && activation)$('#work').classList.add('run')
  if(visible && $('.demo') && !$('.demo').classList.contains('run')){
@@ -212,13 +233,17 @@ if(!reduced){
 }
 athPreviews.init(refreshWork)
 const highlights={shield:[8,23],bangkok:[7,22],monke:[10,24],single:[14,28],song:[10,24],anthem:[11,26]}
-if(launch)for(const el of all('article video')){
+function bindHighlight(el){
  const [start,end]=athPreviews.small?[0,4.85]:highlights[el.closest('[data-id]').dataset.id]
  el.addEventListener('loadedmetadata',()=>{el.currentTime=start},{once:true})
  el.addEventListener('timeupdate',()=>{if(el.currentTime<end || el.paused)return
   const i=films.findIndex(([id])=>id===el.closest('[data-id]').dataset.id)
   el.currentTime=start
   if(i>=3 && !manualTrack)selectFilm(i===5?3:i+1)})
+}
+if(launch){
+ for(const el of all('article video'))bindHighlight(el)
+ document.addEventListener('previewupgrade',e=>{if(e.target.matches('article video'))bindHighlight(e.target)})
 }
 let manualTrack=false
 function selectFilm(i){

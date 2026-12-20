@@ -435,3 +435,18 @@ footer .request:hover{color:var(--blue)}
 #contact .confirmation strong{overflow-wrap:anywhere;color:var(--ink)}
 #contact .confirmation a{text-decoration:none;margin-top:4px}
 #contact .confirmation button{width:100%;margin-top:10px;min-height:44px;font-size:15px}
+
+@media(max-width:760px){
+ .demo.scrub .after .row>div{
+  --amount:clamp(0,calc(var(--progress)*1.44 - var(--n)*.22),1);
+  animation:none;
+  opacity:var(--amount);
+  transform:translateY(calc((1 - var(--amount))*35%))
+ }
+ .demo.scrub .arrow path{animation:none}
+}
+
+@media(max-width:760px){
+ .demo.scrub .after .row::after{opacity:var(--progress)}
+ .demo.scrub .after .row:focus-within>div{opacity:1;transform:none}
+}
